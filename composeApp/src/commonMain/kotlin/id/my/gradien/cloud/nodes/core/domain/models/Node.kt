@@ -7,7 +7,8 @@ data class Node(
     val name: String,
     val type: String,
     val icon: String,
-    val config: Map<String, NodeConfig>
+    val config: Map<String, NodeConfig>,
+    val issues: List<NodeIssue> = emptyList()
 )
 
 data class NodeConfig(

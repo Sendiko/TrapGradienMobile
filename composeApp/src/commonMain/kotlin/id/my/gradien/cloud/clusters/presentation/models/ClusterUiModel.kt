@@ -2,7 +2,6 @@ package id.my.gradien.cloud.clusters.presentation.models
 
 import id.my.gradien.cloud.clusters.domain.models.Cluster
 import id.my.gradien.cloud.nodes.core.domain.models.Node
-import id.my.gradien.cloud.nodes.core.domain.models.NodeLog
 import id.my.gradien.cloud.nodes.core.domain.models.SensorData
 
 data class ClusterUiModel(
@@ -33,12 +32,11 @@ data class ClusterUiModel(
 
 data class NodeItemUiModel(
     val node: Node,
-    val latestData: SensorData? = null,
-    val logs: NodeLog? = null
+    val latestData: SensorData? = null
 ) {
     val status: NodeStatus
         get() {
-            if (logs?.issues?.any { it.status.equals("Unresolved", ignoreCase = true) } == true) {
+            if (node.issues.any { it.status.equals("Unresolved", ignoreCase = true) }) {
                 return NodeStatus.Maintenance
             }
             // Logic for Online/Offline could be based on timestamp of latestData

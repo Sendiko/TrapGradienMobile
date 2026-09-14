@@ -3,7 +3,6 @@ package id.my.gradien.cloud.nodes.core.data.datasource
 import id.my.gradien.cloud.core.network.utils.DataError
 import id.my.gradien.cloud.core.network.utils.Result
 import id.my.gradien.cloud.core.network.utils.safeCall
-import id.my.gradien.cloud.nodes.core.data.dto.NodeLogResponse
 import id.my.gradien.cloud.nodes.core.data.dto.NodeRequest
 import id.my.gradien.cloud.nodes.core.data.dto.NodeResponse
 import io.ktor.client.*
@@ -30,17 +29,6 @@ class NodeDataSourceImpl(
                     )
                 )
             }
-        }
-    }
-
-    override suspend fun getNodeLogs(
-        id: String
-    ): Result<NodeLogResponse, DataError.Remote> {
-        if (id.isBlank()) {
-            return Result.Error(DataError.Remote.BAD_REQUEST)
-        }
-        return safeCall {
-            client.get("logs?id=$id")
         }
     }
 

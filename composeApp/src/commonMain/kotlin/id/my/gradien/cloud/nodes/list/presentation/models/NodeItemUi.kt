@@ -16,6 +16,7 @@ enum class NodeFilter(val label: String) {
 data class NodeItemUi(
     val id: String,
     val nodeId: String,
+    val nodeKey: String,
     val name: String,
     val location: String,
     val status: NodeStatusUi,

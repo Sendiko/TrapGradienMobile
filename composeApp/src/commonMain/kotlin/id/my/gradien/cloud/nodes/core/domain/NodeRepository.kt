@@ -13,10 +13,6 @@ interface NodeRepository {
         id: String
     ): Result<Node, DataError.Remote>
 
-    suspend fun getNodeLogs(
-        id: String
-    ): Result<NodeLog, DataError.Remote>
-
     suspend fun getSensorData(
         id: String,
         key: String,

@@ -39,7 +39,6 @@ import id.my.gradien.cloud.core.ui.components.TrapGradienTopBar
 import id.my.gradien.cloud.core.ui.theme.AppTheme
 import id.my.gradien.cloud.nodes.core.domain.models.Node
 import id.my.gradien.cloud.nodes.core.domain.models.NodeIssue
-import id.my.gradien.cloud.nodes.core.domain.models.NodeLog
 import id.my.gradien.cloud.nodes.core.domain.models.SensorData
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
@@ -182,16 +181,14 @@ private fun ClustersScreenPreview() {
                                         "Node C (Carousel)",
                                         "Type",
                                         "",
-                                        emptyMap()
-                                    ),
-                                    logs = NodeLog(
-                                        listOf(
+                                        emptyMap(),
+                                        issues = listOf(
                                             NodeIssue(
                                                 "",
                                                 "Maintenance",
                                                 "Unresolved"
                                             )
-                                        ), emptyList()
+                                        )
                                     )
                                 )
                             ),
@@ -221,13 +218,10 @@ private fun ClustersScreenPreview() {
                                         "Node D",
                                         "Type",
                                         "",
-                                        emptyMap()
+                                        emptyMap(),
+                                        issues = listOf(NodeIssue("", "High Heat", "Unresolved"))
                                     ),
-                                    latestData = SensorData("4", "", mapOf("field1" to "115")),
-                                    logs = NodeLog(
-                                        listOf(NodeIssue("", "High Heat", "Unresolved")),
-                                        emptyList()
-                                    )
+                                    latestData = SensorData("4", "", mapOf("field1" to "115"))
                                 )
                             ),
                             isExpanded = false

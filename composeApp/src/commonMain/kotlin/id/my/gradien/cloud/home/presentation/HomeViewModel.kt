@@ -2,8 +2,11 @@ package id.my.gradien.cloud.home.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import id.my.gradien.cloud.core.network.utils.onError
 import id.my.gradien.cloud.core.network.utils.onSuccess
 import id.my.gradien.cloud.core.session.SessionManager
+import id.my.gradien.cloud.core.ui.snackbar.SnackbarManager
+import id.my.gradien.cloud.core.ui.utils.asUiText
 import id.my.gradien.cloud.nodes.core.domain.NodeRepository
 import id.my.gradien.cloud.nodes.core.domain.models.Node
 import id.my.gradien.cloud.nodes.core.domain.models.NodeIssue
@@ -103,6 +106,11 @@ class HomeViewModel(
                 // Start polling sensor data
                 startSensorDataPolling(node)
             }
+            .onError { error ->
+                viewModelScope.launch {
+                    SnackbarManager.showSnackbar(error.asUiText().asString())
+                }
+            }
         _isLoadingNodeData.value = false
     }
 
@@ -113,6 +121,11 @@ class HomeViewModel(
                 nodeRepository.getSensorData(node.nodeId, node.nodeKey, limit = 1)
                     .onSuccess { data ->
                         _latestSensorData.value = data.firstOrNull()
+                    }
+                    .onError { error ->
+                        viewModelScope.launch {
+                            SnackbarManager.showSnackbar(error.asUiText().asString())
+                        }
                     }
                 delay(10.seconds) // Poll every 10 seconds
             }
@@ -127,10 +140,12 @@ class HomeViewModel(
                 val alerts = mutableListOf<NodeIssue>()
                 nodeRepository.getNodeDetails(email, password, nodeId)
                     .onSuccess { nodeDetails ->
-                        nodeRepository.getNodeLogs(nodeDetails.id)
-                            .onSuccess { nodeLog ->
-                                alerts.addAll(nodeLog.issues)
-                            }
+                        alerts.addAll(nodeDetails.issues)
+                    }
+                    .onError { error ->
+                        viewModelScope.launch {
+                            SnackbarManager.showSnackbar(error.asUiText().asString())
+                        }
                     }
                 alerts
             }

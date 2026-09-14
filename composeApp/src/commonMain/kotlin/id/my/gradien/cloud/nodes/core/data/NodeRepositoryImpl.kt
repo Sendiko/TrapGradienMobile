@@ -7,7 +7,6 @@ import id.my.gradien.cloud.nodes.core.data.dto.NodeRequest
 import id.my.gradien.cloud.nodes.core.data.dto.toSensorDataDomain
 import id.my.gradien.cloud.nodes.core.domain.NodeRepository
 import id.my.gradien.cloud.nodes.core.domain.models.Node
-import id.my.gradien.cloud.nodes.core.domain.models.NodeLog
 import id.my.gradien.cloud.nodes.core.domain.models.SensorData
 
 class NodeRepositoryImpl(
@@ -20,15 +19,6 @@ class NodeRepositoryImpl(
     ): Result<Node, DataError.Remote> {
         val request = NodeRequest(email, password, id)
         return when (val result = dataSource.getNodeDetails(request)) {
-            is Result.Success -> Result.Success(result.data.toDomain())
-            is Result.Error -> Result.Error(result.error)
-        }
-    }
-
-    override suspend fun getNodeLogs(
-        id: String
-    ): Result<NodeLog, DataError.Remote> {
-        return when (val result = dataSource.getNodeLogs(id)) {
             is Result.Success -> Result.Success(result.data.toDomain())
             is Result.Error -> Result.Error(result.error)
         }

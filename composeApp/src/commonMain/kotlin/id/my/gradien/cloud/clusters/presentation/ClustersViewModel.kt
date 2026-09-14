@@ -6,8 +6,11 @@ import id.my.gradien.cloud.clusters.domain.ClusterRepository
 import id.my.gradien.cloud.clusters.presentation.models.ClusterUiModel
 import id.my.gradien.cloud.clusters.presentation.models.NodeItemUiModel
 import id.my.gradien.cloud.core.network.utils.getOrNull
+import id.my.gradien.cloud.core.network.utils.onError
 import id.my.gradien.cloud.core.network.utils.onSuccess
 import id.my.gradien.cloud.core.session.SessionManager
+import id.my.gradien.cloud.core.ui.snackbar.SnackbarManager
+import id.my.gradien.cloud.core.ui.utils.asUiText
 import id.my.gradien.cloud.nodes.core.domain.NodeRepository
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -51,8 +54,12 @@ class ClustersViewModel(
                                         nodeRepository.getNodeDetails(email, password, nodeId)
                                             .onSuccess { node ->
                                                 val latestData = nodeRepository.getSensorData(node.nodeId, node.nodeKey, limit = 1).getOrNull()?.firstOrNull()
-                                                val logs = nodeRepository.getNodeLogs(node.id).getOrNull()
-                                                nodeItem = NodeItemUiModel(node, latestData, logs)
+                                                nodeItem = NodeItemUiModel(node, latestData)
+                                            }
+                                            .onError { error ->
+                                                viewModelScope.launch {
+                                                    SnackbarManager.showSnackbar(error.asUiText().asString())
+                                                }
                                             }
                                         nodeItem
                                     }
@@ -62,6 +69,11 @@ class ClustersViewModel(
                                     cluster = cluster,
                                     nodeDetails = nodeItems
                                 )
+                            }
+                            .onError { error ->
+                                viewModelScope.launch {
+                                    SnackbarManager.showSnackbar(error.asUiText().asString())
+                                }
                             }
                         clusterUi
                     }
@@ -107,8 +119,12 @@ class ClustersViewModel(
                                             nodeRepository.getNodeDetails(email, password, nodeId)
                                                 .onSuccess { node ->
                                                     val latestData = nodeRepository.getSensorData(node.nodeId, node.nodeKey, limit = 1).getOrNull()?.firstOrNull()
-                                                    val logs = nodeRepository.getNodeLogs(node.id).getOrNull()
-                                                    nodeItem = NodeItemUiModel(node, latestData, logs)
+                                                    nodeItem = NodeItemUiModel(node, latestData)
+                                                }
+                                                .onError { error ->
+                                                    viewModelScope.launch {
+                                                        SnackbarManager.showSnackbar(error.asUiText().asString())
+                                                    }
                                                 }
                                             nodeItem
                                         }
@@ -118,6 +134,11 @@ class ClustersViewModel(
                                         cluster = cluster,
                                         nodeDetails = nodeItems
                                     )
+                                }
+                                .onError { error ->
+                                    viewModelScope.launch {
+                                        SnackbarManager.showSnackbar(error.asUiText().asString())
+                                    }
                                 }
                             clusterUi
                         }

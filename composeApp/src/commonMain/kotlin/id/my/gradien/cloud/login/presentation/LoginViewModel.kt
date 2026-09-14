@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import id.my.gradien.cloud.core.network.utils.onError
 import id.my.gradien.cloud.core.network.utils.onSuccess
 import id.my.gradien.cloud.core.session.SessionManager
+import id.my.gradien.cloud.core.ui.snackbar.SnackbarManager
 import id.my.gradien.cloud.core.ui.utils.asUiText
 import id.my.gradien.cloud.login.domain.LoginRepository
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -49,6 +50,9 @@ class LoginViewModel(
                 }
                 .onError { error ->
                     _state.update { it.copy(isError = true, isLoading = false, message = error.asUiText()) }
+                    viewModelScope.launch {
+                        SnackbarManager.showSnackbar(error.asUiText().asString())
+                    }
                 }
         }
     }

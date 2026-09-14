@@ -4,8 +4,11 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import id.my.gradien.cloud.clusters.domain.ClusterRepository
 import id.my.gradien.cloud.core.network.utils.getOrNull
+import id.my.gradien.cloud.core.network.utils.onError
 import id.my.gradien.cloud.core.network.utils.onSuccess
 import id.my.gradien.cloud.core.session.SessionManager
+import id.my.gradien.cloud.core.ui.snackbar.SnackbarManager
+import id.my.gradien.cloud.core.ui.utils.asUiText
 import id.my.gradien.cloud.nodes.core.domain.NodeRepository
 import id.my.gradien.cloud.nodes.list.presentation.models.NodeFilter
 import id.my.gradien.cloud.nodes.list.presentation.models.NodeItemUi
@@ -53,9 +56,8 @@ class NodeListViewModel(
                                         nodeRepository.getNodeDetails(email, password, nodeId)
                                             .onSuccess { node ->
                                                 val latestData = nodeRepository.getSensorData(node.nodeId, node.nodeKey, limit = 1).getOrNull()?.firstOrNull()
-                                                val logs = nodeRepository.getNodeLogs(node.id).getOrNull()
 
-                                                val isAlert = logs?.issues?.any { it.status.equals("Unresolved", ignoreCase = true) } == true
+                                                val isAlert = node.issues.any { it.status.equals("Unresolved", ignoreCase = true) }
                                                 val isOffline = latestData == null
 
                                                 val status = when {
@@ -77,6 +79,7 @@ class NodeListViewModel(
                                                 itemUi = NodeItemUi(
                                                     id = node.id,
                                                     nodeId = node.nodeId,
+                                                    nodeKey = node.nodeKey,
                                                     name = node.name,
                                                     location = cluster.name,
                                                     status = status,
@@ -85,10 +88,20 @@ class NodeListViewModel(
                                                     batteryPercent = battery
                                                 )
                                             }
+                                            .onError { error ->
+                                                viewModelScope.launch {
+                                                    SnackbarManager.showSnackbar(error.asUiText().asString())
+                                                }
+                                            }
                                         itemUi
                                     }
                                 }.awaitAll().filterNotNull()
                                 loadedNodes.addAll(nodeItems)
+                            }
+                            .onError { error ->
+                                viewModelScope.launch {
+                                    SnackbarManager.showSnackbar(error.asUiText().asString())
+                                }
                             }
                     }
                 }
@@ -130,9 +143,8 @@ class NodeListViewModel(
                                             nodeRepository.getNodeDetails(email, password, nodeId)
                                                 .onSuccess { node ->
                                                     val latestData = nodeRepository.getSensorData(node.nodeId, node.nodeKey, limit = 1).getOrNull()?.firstOrNull()
-                                                    val logs = nodeRepository.getNodeLogs(node.id).getOrNull()
 
-                                                    val isAlert = logs?.issues?.any { it.status.equals("Unresolved", ignoreCase = true) } == true
+                                                    val isAlert = node.issues.any { it.status.equals("Unresolved", ignoreCase = true) }
                                                     val isOffline = latestData == null
 
                                                     val status = when {
@@ -154,6 +166,7 @@ class NodeListViewModel(
                                                     itemUi = NodeItemUi(
                                                         id = node.id,
                                                         nodeId = node.nodeId,
+                                                        nodeKey = node.nodeKey,
                                                         name = node.name,
                                                         location = cluster.name,
                                                         status = status,
@@ -166,6 +179,11 @@ class NodeListViewModel(
                                         }
                                     }.awaitAll().filterNotNull()
                                     loadedNodes.addAll(nodeItems)
+                                }
+                                .onError { error ->
+                                    viewModelScope.launch {
+                                        SnackbarManager.showSnackbar(error.asUiText().asString())
+                                    }
                                 }
                         }
                     }

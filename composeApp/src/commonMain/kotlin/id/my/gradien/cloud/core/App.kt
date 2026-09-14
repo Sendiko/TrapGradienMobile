@@ -44,6 +44,12 @@ import id.my.gradien.cloud.nodes.detail.presentation.NodeDetailScreen
 import id.my.gradien.cloud.nodes.detail.presentation.NodeDetailViewModel
 import androidx.navigation.toRoute
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import id.my.gradien.cloud.core.ui.snackbar.SnackbarEvent
+import id.my.gradien.cloud.core.ui.snackbar.SnackbarManager
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 
 @Composable
 fun App(darkTheme: Boolean = false) {
@@ -51,6 +57,29 @@ fun App(darkTheme: Boolean = false) {
         darkTheme = false
     ) {
         val navController = rememberNavController()
+        val snackbarHostState = remember { SnackbarHostState() }
+        val scope = rememberCoroutineScope()
+
+        LaunchedEffect(Unit) {
+            SnackbarManager.events.collectLatest { event ->
+                when (event) {
+                    is SnackbarEvent.ShowSnackbar -> {
+                        scope.launch {
+                            snackbarHostState.showSnackbar(
+                                message = event.message,
+                                actionLabel = event.actionLabel,
+                                duration = when (event.duration) {
+                                    id.my.gradien.cloud.core.ui.snackbar.SnackbarDuration.Short -> SnackbarDuration.Short
+                                    id.my.gradien.cloud.core.ui.snackbar.SnackbarDuration.Long -> SnackbarDuration.Long
+                                    id.my.gradien.cloud.core.ui.snackbar.SnackbarDuration.Indefinite -> SnackbarDuration.Indefinite
+                                }
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
         val navBackStackEntry by navController.currentBackStackEntryAsState()
         val currentDestination = navBackStackEntry?.destination
 
@@ -58,6 +87,7 @@ fun App(darkTheme: Boolean = false) {
         val isMainTab = mainTabs.any { currentDestination?.hasRoute(it::class) == true }
 
         Scaffold(
+            snackbarHost = { SnackbarHost(snackbarHostState) },
             bottomBar = {
                 if (isMainTab) {
                     NavigationBar {

@@ -18,6 +18,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -40,6 +41,12 @@ fun NodeListScreen(
     onEvent: (NodeListEvent) -> Unit,
     onNavigate: (Any) -> Unit
 ) {
+
+    LaunchedEffect(state.nodes) {
+        if (state.nodes.isEmpty())
+            onEvent(NodeListEvent.OnLoadData)
+    }
+
     Scaffold (
         topBar = {
             TrapGradienTopBar(
@@ -90,7 +97,7 @@ fun NodeListScreen(
                             CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
                         }
                     }
-                } else if (state.filteredNodes.isEmpty()) {
+                } else if (state.nodes.isEmpty()) {
                     item {
                         Card(
                             modifier = Modifier.fillMaxWidth(),
@@ -112,10 +119,10 @@ fun NodeListScreen(
                         }
                     }
                 } else {
-                    items(state.filteredNodes, key = { it.id }) { node ->
+                    items(state.nodes, key = { it.id }) { node ->
                         NodeCardItem(
                             node = node,
-                            onClick = { onNavigate(NodeScreen(node.nodeId, node.name)) }
+                            onClick = { onNavigate(NodeScreen(node.nodeId, node.nodeKey)) }
                         )
                     }
                 }

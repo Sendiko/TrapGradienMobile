@@ -2,8 +2,11 @@ package id.my.gradien.cloud.nodes.detail.presentation
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import id.my.gradien.cloud.core.network.utils.onError
 import id.my.gradien.cloud.core.network.utils.onSuccess
 import id.my.gradien.cloud.core.session.SessionManager
+import id.my.gradien.cloud.core.ui.snackbar.SnackbarManager
+import id.my.gradien.cloud.core.ui.utils.asUiText
 import id.my.gradien.cloud.nodes.core.domain.NodeRepository
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
@@ -51,6 +54,12 @@ class NodeDetailViewModel(
                                 )
                             }
                         }
+                        .onError { error ->
+                            _state.update { it.copy(isLoading = false, error = error.asUiText().toString()) }
+                            viewModelScope.launch {
+                                SnackbarManager.showSnackbar(error.asUiText().asString())
+                            }
+                        }
                     
                     nodeRepository.getSensorData(id, key, limit = 10)
                         .onSuccess { sensorDataList ->
@@ -64,10 +73,15 @@ class NodeDetailViewModel(
                                 _state.update {
                                     it.copy(
                                         currentPm25 = pm25,
-                                        sensorHistory = if (history.isNotEmpty()) history else NodeDetailState.defaultChartData,
+                                        sensorHistory = history,
                                         isLoading = false
                                     )
                                 }
+                            }
+                        }
+                        .onError { error ->
+                            viewModelScope.launch {
+                                SnackbarManager.showSnackbar(error.asUiText().asString())
                             }
                         }
                 }

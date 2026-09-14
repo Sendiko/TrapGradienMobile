@@ -23,13 +23,23 @@ data class NodeResponse(
     @SerialName("icon")
     val icon: String? = null,
     @SerialName("config")
-    val config: String? = null
+    val config: String? = null,
+    @SerialName("issues")
+    val issues: String? = null,
+    @SerialName("commands")
+    val commands: String? = null
 ) {
     fun toDomain(): Node {
         val parsedConfig = try {
             config?.let { Json.decodeFromString<Map<String, ConfigDto>>(it) } ?: emptyMap()
         } catch (e: Exception) {
             emptyMap()
+        }
+
+        val parsedIssues = try {
+            issues?.let { Json.decodeFromString<List<IssueDto>>(it) } ?: emptyList()
+        } catch (e: Exception) {
+            emptyList()
         }
 
         return Node(
@@ -39,7 +49,8 @@ data class NodeResponse(
             name = name ?: "",
             type = type ?: "",
             icon = icon ?: "",
-            config = parsedConfig.mapValues { it.value.toDomain() }
+            config = parsedConfig.mapValues { it.value.toDomain() },
+            issues = parsedIssues.map { it.toDomain() }
         )
     }
 }
