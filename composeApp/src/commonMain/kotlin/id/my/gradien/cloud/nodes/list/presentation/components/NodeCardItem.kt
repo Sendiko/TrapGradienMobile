@@ -56,16 +56,24 @@ fun NodeCardItem(
         )
     }
 
-    Card(
+    OutlinedCard(
         modifier = modifier
             .fillMaxWidth()
             .clickable { onClick() },
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
             containerColor = if (node.status == NodeStatusUi.ALERT) {
-                Color(0xFFFFDAD6).copy(alpha = 0.15f)
+                Color(0xFFFFDAD6)
             } else {
                 MaterialTheme.colorScheme.surface
+            },
+        ),
+        border = BorderStroke(
+            width = 1.dp,
+            color = if (node.status == NodeStatusUi.ALERT) {
+                Color(0xFFBA1A1A)
+            } else {
+                MaterialTheme.colorScheme.primary
             }
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)

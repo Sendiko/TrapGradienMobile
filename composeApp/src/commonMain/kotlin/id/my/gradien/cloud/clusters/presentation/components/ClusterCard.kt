@@ -1,6 +1,7 @@
 package id.my.gradien.cloud.clusters.presentation.components
 
 import androidx.compose.animation.animateContentSize
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -19,6 +20,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -35,6 +37,7 @@ import trapgradienmobile.composeapp.generated.resources.nodes_label
 import trapgradienmobile.composeapp.generated.resources.nodes_offline_status
 import id.my.gradien.cloud.clusters.presentation.models.ClusterUiModel
 import id.my.gradien.cloud.clusters.presentation.models.NodeStatus
+import id.my.gradien.cloud.nodes.list.presentation.models.NodeStatusUi
 
 @Composable
 fun ClusterCard(
@@ -44,13 +47,21 @@ fun ClusterCard(
 ) {
     val isAlert = clusterUi.nodeDetails.any { it.status == NodeStatus.Maintenance }
 
-    Card(
+    OutlinedCard(
         modifier = modifier
             .fillMaxWidth()
             .clickable { onToggleExpand() }
             .animateContentSize(),
         colors = CardDefaults.cardColors(
             containerColor = if (isAlert) Color(0xFFFFF8F8) else MaterialTheme.colorScheme.surface
+        ),
+        border = BorderStroke(
+            width = 1.dp,
+            color = if (isAlert) {
+                Color(0xFFBA1A1A)
+            } else {
+                MaterialTheme.colorScheme.primary
+            }
         ),
         shape = RoundedCornerShape(16.dp)
     ) {
@@ -65,7 +76,7 @@ fun ClusterCard(
                     Text(
                         text = clusterUi.cluster.name,
                         style = MaterialTheme.typography.headlineSmall.copy(fontWeight = FontWeight.Bold),
-                        color = MaterialTheme.colorScheme.primary
+                        color = if (isAlert) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary
                     )
                     Text(
                         text = stringResource(Res.string.cluster_id_label, clusterUi.cluster.clusterId.uppercase()),

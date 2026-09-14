@@ -63,7 +63,7 @@
     <string name="no_nodes_found">No nodes found matching criteria.</string>
     <string name="aqi_label">AQI</string>
     <string name="battery_label">BATTERY</string>
-    <string name="percent_format">%1$s%%</string>
+    <string name="percent_format">%1$s%</string>
     <string name="time_range_1h">1H</string>
     <string name="time_range_6h">6H</string>
     <string name="time_range_1d">1D</string>

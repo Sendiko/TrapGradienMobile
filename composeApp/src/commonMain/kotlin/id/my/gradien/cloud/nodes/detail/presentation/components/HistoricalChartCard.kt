@@ -73,8 +73,8 @@ fun HistoricalChartCard(
                     }
                 }
 
-                // Time Range Pills Row
-                Surface(
+                // TODO: Time Range Pills Row
+                /* Surface(
                     shape = RoundedCornerShape(8.dp),
                     color = MaterialTheme.colorScheme.surfaceContainerLow,
                     border = androidx.compose.foundation.BorderStroke(
@@ -105,7 +105,7 @@ fun HistoricalChartCard(
                             }
                         }
                     }
-                }
+                } */
             }
 
             Spacer(modifier = Modifier.height(24.dp))
@@ -178,16 +178,26 @@ fun HistoricalChartCard(
             Spacer(modifier = Modifier.height(8.dp))
 
             // X-Axis Timestamps Row
+            val labelCount = sensorHistory.size
+            val displayIndices = when {
+                labelCount <= 4 -> sensorHistory.indices.toList()
+                else -> listOf(0, labelCount / 3, (labelCount * 2) / 3, labelCount - 1)
+            }
+
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                sensorHistory.forEach { (label, _) ->
-                    Text(
-                        text = label,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.outline
-                    )
+                sensorHistory.forEachIndexed { index, (label, _) ->
+                    if (index in displayIndices) {
+                        Text(
+                            text = label,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.outline,
+                            maxLines = 1,
+                            softWrap = false
+                        )
+                    }
                 }
             }
         }
