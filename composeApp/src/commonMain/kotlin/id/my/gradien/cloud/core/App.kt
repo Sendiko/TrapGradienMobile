@@ -31,6 +31,7 @@ import id.my.gradien.cloud.home.presentation.HomeViewModel
 import id.my.gradien.cloud.login.presentation.LoginScreen
 import id.my.gradien.cloud.login.presentation.LoginViewModel
 import id.my.gradien.cloud.splash.presentation.SplashScreen
+import id.my.gradien.cloud.splash.presentation.SplashScreenViewModel
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.KoinApplication
 import id.my.gradien.cloud.core.di.sharedModules
@@ -90,13 +91,18 @@ fun App(darkTheme: Boolean = false) {
         ) { paddingValues ->
             NavHost(
                 navController = navController,
-                startDestination = RouteLoginScreen,
+                startDestination = RouteSplashScreen,
                 modifier = Modifier.padding(bottom = paddingValues.calculateBottomPadding())
             ) {
                 composable<RouteSplashScreen> {
+                    val viewModel = koinViewModel<SplashScreenViewModel>()
+                    val isLoggedIn by viewModel.isLoggedIn.collectAsStateWithLifecycle()
+
                     SplashScreen(
-                        onNavigate = {
-                            navController.navigate(RouteLoginScreen) {
+                        isLoggedIn = isLoggedIn,
+                        onNavigate = { loggedIn ->
+                            val destination = if (loggedIn) RouteHomeScreen else RouteLoginScreen
+                            navController.navigate(destination) {
                                 popUpTo(RouteSplashScreen) { inclusive = true }
                             }
                         }

@@ -40,7 +40,7 @@ class LoginViewModel(
                 .onSuccess { user ->
                     sessionManager.saveSession(
                         name = user.name,
-                        email = user.email,
+                        email = state.value.email,
                         password = state.value.password,
                         nodeIds = user.nodeIds,
                         clusterIds = user.clusterIds

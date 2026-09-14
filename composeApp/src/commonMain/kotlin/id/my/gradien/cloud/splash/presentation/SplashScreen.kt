@@ -24,12 +24,15 @@ import trapgradienmobile.composeapp.generated.resources.trapgradien
 @Composable
 fun SplashScreen(
     modifier: Modifier = Modifier,
-    onNavigate: () -> Unit,
+    isLoggedIn: Boolean?,
+    onNavigate: (Boolean) -> Unit,
 ) {
 
-    LaunchedEffect(true) {
-        delay(2000L)
-        onNavigate()
+    LaunchedEffect(isLoggedIn) {
+        if (isLoggedIn != null) {
+            delay(2000L)
+            onNavigate(isLoggedIn)
+        }
     }
 
     Box(
@@ -60,6 +63,7 @@ fun SplashScreen(
 fun SplashScreenPreview() {
     SplashScreen(
         modifier = Modifier,
+        isLoggedIn = false,
         onNavigate = {  }
     )
 }

@@ -40,9 +40,7 @@ class NodeDataSourceImpl(
             return Result.Error(DataError.Remote.BAD_REQUEST)
         }
         return safeCall {
-            client.get("logs") {
-                parameter("id", id)
-            }
+            client.get("logs?id=$id")
         }
     }
 
