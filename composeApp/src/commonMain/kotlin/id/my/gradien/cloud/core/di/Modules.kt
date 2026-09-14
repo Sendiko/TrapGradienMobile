@@ -15,6 +15,7 @@ import id.my.gradien.cloud.login.domain.LoginRepository
 import id.my.gradien.cloud.login.presentation.LoginViewModel
 import id.my.gradien.cloud.home.presentation.HomeViewModel
 import id.my.gradien.cloud.splash.presentation.SplashScreenViewModel
+import id.my.gradien.cloud.profile.presentation.ProfileViewModel
 import id.my.gradien.cloud.nodes.core.data.NodeRepositoryImpl
 import id.my.gradien.cloud.nodes.core.data.datasource.NodeDataSource
 import id.my.gradien.cloud.nodes.core.data.datasource.NodeDataSourceImpl
@@ -44,6 +45,7 @@ val sharedModules = module {
     factory { SplashScreenViewModel(get()) }
     factory { LoginViewModel(get(), get()) }
     factory { HomeViewModel(get(), get()) }
+    factory { ProfileViewModel(get()) }
     factory { ClustersViewModel(get(), get(), get()) }
     factory { NodeListViewModel(get(), get(), get()) }
     factory { NodeDetailViewModel(get(), get()) }

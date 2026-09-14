@@ -42,6 +42,8 @@ import id.my.gradien.cloud.nodes.list.presentation.NodeListScreen
 import id.my.gradien.cloud.nodes.list.presentation.NodeListViewModel
 import id.my.gradien.cloud.nodes.detail.presentation.NodeDetailScreen
 import id.my.gradien.cloud.nodes.detail.presentation.NodeDetailViewModel
+import id.my.gradien.cloud.profile.presentation.ProfileScreen
+import id.my.gradien.cloud.profile.presentation.ProfileViewModel
 import androidx.navigation.toRoute
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
@@ -195,7 +197,18 @@ fun App(darkTheme: Boolean = false) {
                     )
                 }
                 composable<RouteProfileScreen> {
-                    Surface { Text("Profile Screen Content") }
+                    val viewModel = koinViewModel<ProfileViewModel>()
+                    val state by viewModel.state.collectAsStateWithLifecycle()
+
+                    ProfileScreen(
+                        state = state,
+                        onLogout = viewModel::logout,
+                        onNavigateToLogin = {
+                            navController.navigate(RouteLoginScreen) {
+                                popUpTo(RouteHomeScreen) { inclusive = true }
+                            }
+                        }
+                    )
                 }
             }
         }
