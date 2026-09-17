@@ -47,6 +47,7 @@ import org.jetbrains.compose.ui.tooling.preview.Preview
 fun ClustersScreen(
     state: ClustersState,
     onEvent: (ClustersEvent) -> Unit,
+    onNodeClick: (String, String) -> Unit
 ) {
 
     LaunchedEffect(state.clusters) {
@@ -115,7 +116,8 @@ fun ClustersScreen(
                     items(state.clusters) { clusterUi ->
                         ClusterCard(
                             clusterUi = clusterUi,
-                            onToggleExpand = { onEvent(ClustersEvent.OnClusterExpand(clusterUi)) }
+                            onToggleExpand = { onEvent(ClustersEvent.OnClusterExpand(clusterUi)) },
+                            onNodeClick = onNodeClick
                         )
                     }
                 }
@@ -228,7 +230,8 @@ private fun ClustersScreenPreview() {
                         )
                     )
                 ),
-                onEvent = { }
+                onEvent = { },
+                onNodeClick = { _, _ -> }
             )
         }
     }

@@ -43,6 +43,7 @@ import id.my.gradien.cloud.nodes.list.presentation.models.NodeStatusUi
 fun ClusterCard(
     clusterUi: ClusterUiModel,
     onToggleExpand: () -> Unit,
+    onNodeClick: (String, String) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val isAlert = clusterUi.nodeDetails.any { it.status == NodeStatus.Maintenance }
@@ -114,11 +115,13 @@ fun ClusterCard(
                 )
             }
 
-            // Expanded Node List
             if (clusterUi.isExpanded) {
                 Spacer(modifier = Modifier.height(24.dp))
                 clusterUi.nodeDetails.forEach { nodeItem ->
-                    NodeMiniCard(nodeItem = nodeItem)
+                    NodeMiniCard(
+                        nodeItem = nodeItem,
+                        onClick = { onNodeClick(nodeItem.node.nodeId, nodeItem.node.nodeKey) }
+                    )
                     Spacer(modifier = Modifier.height(12.dp))
                 }
             }

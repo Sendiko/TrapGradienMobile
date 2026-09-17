@@ -20,6 +20,7 @@ import org.jetbrains.compose.ui.tooling.preview.Preview
 import trapgradienmobile.composeapp.generated.resources.Res
 import trapgradienmobile.composeapp.generated.resources.app_name
 import trapgradienmobile.composeapp.generated.resources.trapgradien
+import kotlin.time.Duration.Companion.seconds
 
 @Composable
 fun SplashScreen(
@@ -30,7 +31,7 @@ fun SplashScreen(
 
     LaunchedEffect(isLoggedIn) {
         if (isLoggedIn != null) {
-            delay(2000L)
+            delay(2.seconds)
             onNavigate(isLoggedIn)
         }
     }
@@ -39,14 +40,7 @@ fun SplashScreen(
         modifier = modifier
             .fillMaxSize()
             .background(
-                brush = Brush.linearGradient(
-                    colors = listOf(
-                        MaterialTheme.colorScheme.tertiaryContainer,
-                        MaterialTheme.colorScheme.primaryContainer
-                    ),
-                    start = Offset(0f, Float.POSITIVE_INFINITY),
-                    end = Offset(Float.POSITIVE_INFINITY, 0f)
-                )
+                color = MaterialTheme.colorScheme.surface
             ),
         contentAlignment = Alignment.Center
     ) {

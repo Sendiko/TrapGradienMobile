@@ -97,7 +97,7 @@ fun NodeListScreen(
                             CircularProgressIndicator(color = MaterialTheme.colorScheme.primary)
                         }
                     }
-                } else if (state.nodes.isEmpty()) {
+                } else if (state.filteredNodes.isEmpty()) {
                     item {
                         Card(
                             modifier = Modifier.fillMaxWidth(),
@@ -119,7 +119,7 @@ fun NodeListScreen(
                         }
                     }
                 } else {
-                    items(state.nodes, key = { it.id }) { node ->
+                    items(state.filteredNodes, key = { it.id }) { node ->
                         NodeCardItem(
                             node = node,
                             onClick = { onNavigate(NodeScreen(node.nodeId, node.nodeKey)) }

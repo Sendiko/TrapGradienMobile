@@ -1,5 +1,6 @@
 package id.my.gradien.cloud.clusters.presentation.components
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -28,13 +29,18 @@ import id.my.gradien.cloud.clusters.presentation.models.NodeItemUiModel
 import id.my.gradien.cloud.clusters.presentation.models.NodeStatus
 
 @Composable
-fun NodeMiniCard(nodeItem: NodeItemUiModel) {
+fun NodeMiniCard(
+    nodeItem: NodeItemUiModel,
+    onClick: () -> Unit
+) {
     val isMaintenance = nodeItem.status == NodeStatus.Maintenance
     val containerColor = if (isMaintenance) Color(0xFFFFDAD6) else Color(0xFFF2F4F3)
     val contentColor = if (isMaintenance) Color(0xFF93000A) else MaterialTheme.colorScheme.onSurface
 
     Card(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { onClick() },
         colors = CardDefaults.cardColors(containerColor = containerColor),
         shape = RoundedCornerShape(12.dp)
     ) {

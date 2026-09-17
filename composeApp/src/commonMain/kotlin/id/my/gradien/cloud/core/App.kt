@@ -169,6 +169,9 @@ fun App(darkTheme: Boolean = false) {
                     ClustersScreen(
                         onEvent = viewModel::onEvent,
                         state = state,
+                        onNodeClick = { id, key ->
+                            navController.navigate(RouteNodeScreen(id, key))
+                        }
                     )
                 }
                 composable<RouteNodeListScreen> {
