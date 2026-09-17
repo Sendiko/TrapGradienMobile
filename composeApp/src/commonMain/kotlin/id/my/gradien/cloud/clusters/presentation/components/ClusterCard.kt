@@ -15,9 +15,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
-import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedCard
@@ -28,6 +26,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import id.my.gradien.cloud.clusters.presentation.models.ClusterUiModel
+import id.my.gradien.cloud.clusters.presentation.models.NodeStatus
 import org.jetbrains.compose.resources.stringResource
 import trapgradienmobile.composeapp.generated.resources.Res
 import trapgradienmobile.composeapp.generated.resources.avg_aqi_label
@@ -35,9 +35,6 @@ import trapgradienmobile.composeapp.generated.resources.cluster_id_label
 import trapgradienmobile.composeapp.generated.resources.nodes_active_status
 import trapgradienmobile.composeapp.generated.resources.nodes_label
 import trapgradienmobile.composeapp.generated.resources.nodes_offline_status
-import id.my.gradien.cloud.clusters.presentation.models.ClusterUiModel
-import id.my.gradien.cloud.clusters.presentation.models.NodeStatus
-import id.my.gradien.cloud.nodes.list.presentation.models.NodeStatusUi
 
 @Composable
 fun ClusterCard(
