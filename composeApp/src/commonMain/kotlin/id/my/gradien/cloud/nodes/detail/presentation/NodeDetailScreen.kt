@@ -1,8 +1,20 @@
 package id.my.gradien.cloud.nodes.detail.presentation
 
-import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material3.*
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -10,15 +22,21 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import id.my.gradien.cloud.core.ui.components.TrapGradienTopBar
+import id.my.gradien.cloud.core.ui.theme.AppTheme
+import id.my.gradien.cloud.nodes.detail.presentation.components.FanSpeedCard
+import id.my.gradien.cloud.nodes.detail.presentation.components.HistoricalChartCard
+import id.my.gradien.cloud.nodes.detail.presentation.components.IonizerControlCard
+import id.my.gradien.cloud.nodes.detail.presentation.components.MobileTelemetryCard
+import id.my.gradien.cloud.nodes.detail.presentation.components.NodeHeader
+import id.my.gradien.cloud.nodes.detail.presentation.components.PowerControlCard
+import id.my.gradien.cloud.nodes.detail.presentation.components.PurificationControlCard
+import id.my.gradien.cloud.nodes.detail.presentation.components.SamplingTimeCard
 import org.jetbrains.compose.resources.stringResource
+import org.jetbrains.compose.ui.tooling.preview.Preview
 import trapgradienmobile.composeapp.generated.resources.Res
 import trapgradienmobile.composeapp.generated.resources.device_controls_title
 import trapgradienmobile.composeapp.generated.resources.status_offline
 import trapgradienmobile.composeapp.generated.resources.status_online
-import id.my.gradien.cloud.core.ui.theme.AppTheme
-import id.my.gradien.cloud.nodes.detail.presentation.components.*
-import id.my.gradien.cloud.nodes.list.presentation.NodeListEvent
-import org.jetbrains.compose.ui.tooling.preview.Preview
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

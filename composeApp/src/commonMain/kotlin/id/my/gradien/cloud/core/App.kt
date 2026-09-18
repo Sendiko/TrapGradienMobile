@@ -3,17 +3,25 @@ package id.my.gradien.cloud.core
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.Dashboard
 import androidx.compose.material.icons.filled.Hub
 import androidx.compose.material.icons.filled.Sensors
-import androidx.compose.material3.*
+import androidx.compose.material3.Icon
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination.Companion.hasRoute
@@ -22,40 +30,37 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
 import id.my.gradien.cloud.clusters.presentation.ClustersScreen
 import id.my.gradien.cloud.clusters.presentation.ClustersViewModel
-import id.my.gradien.cloud.core.navigation.ClustersScreen as RouteClustersScreen
-import id.my.gradien.cloud.core.navigation.HomeScreen as RouteHomeScreen
-import id.my.gradien.cloud.core.navigation.LoginScreen as RouteLoginScreen
-import id.my.gradien.cloud.core.navigation.NodeListScreen as RouteNodeListScreen
-import id.my.gradien.cloud.core.navigation.ProfileScreen as RouteProfileScreen
-import id.my.gradien.cloud.core.navigation.SplashScreen as RouteSplashScreen
+import id.my.gradien.cloud.core.di.sharedModules
+import id.my.gradien.cloud.core.ui.snackbar.SnackbarEvent
+import id.my.gradien.cloud.core.ui.snackbar.SnackbarManager
 import id.my.gradien.cloud.core.ui.theme.AppTheme
 import id.my.gradien.cloud.home.presentation.HomeScreen
 import id.my.gradien.cloud.home.presentation.HomeViewModel
 import id.my.gradien.cloud.login.presentation.LoginScreen
 import id.my.gradien.cloud.login.presentation.LoginViewModel
-import id.my.gradien.cloud.splash.presentation.SplashScreen
-import id.my.gradien.cloud.splash.presentation.SplashScreenViewModel
-import org.jetbrains.compose.ui.tooling.preview.Preview
-import org.koin.compose.KoinApplication
-import id.my.gradien.cloud.core.di.sharedModules
-import org.koin.compose.viewmodel.koinViewModel
-import id.my.gradien.cloud.core.navigation.NodeScreen as RouteNodeScreen
-import id.my.gradien.cloud.nodes.list.presentation.NodeListScreen
-import id.my.gradien.cloud.nodes.list.presentation.NodeListViewModel
 import id.my.gradien.cloud.nodes.detail.presentation.NodeDetailScreen
 import id.my.gradien.cloud.nodes.detail.presentation.NodeDetailViewModel
+import id.my.gradien.cloud.nodes.list.presentation.NodeListScreen
+import id.my.gradien.cloud.nodes.list.presentation.NodeListViewModel
 import id.my.gradien.cloud.profile.presentation.ProfileScreen
 import id.my.gradien.cloud.profile.presentation.ProfileViewModel
-import androidx.navigation.toRoute
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import id.my.gradien.cloud.core.ui.snackbar.SnackbarEvent
-import id.my.gradien.cloud.core.ui.snackbar.SnackbarManager
+import id.my.gradien.cloud.splash.presentation.SplashScreen
+import id.my.gradien.cloud.splash.presentation.SplashScreenViewModel
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.ui.tooling.preview.Preview
+import org.koin.compose.KoinApplication
+import org.koin.compose.viewmodel.koinViewModel
+import id.my.gradien.cloud.core.navigation.ClustersScreen as RouteClustersScreen
+import id.my.gradien.cloud.core.navigation.HomeScreen as RouteHomeScreen
+import id.my.gradien.cloud.core.navigation.LoginScreen as RouteLoginScreen
+import id.my.gradien.cloud.core.navigation.NodeListScreen as RouteNodeListScreen
+import id.my.gradien.cloud.core.navigation.NodeScreen as RouteNodeScreen
+import id.my.gradien.cloud.core.navigation.ProfileScreen as RouteProfileScreen
+import id.my.gradien.cloud.core.navigation.SplashScreen as RouteSplashScreen
 
 @Composable
 fun App(darkTheme: Boolean = false) {
