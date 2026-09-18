@@ -43,6 +43,13 @@
     <string name="active_alerts_title">Active Alerts</string>
     <string name="all_systems_operational">All systems operational. No active alerts.</string>
     <string name="device_controls_title">Device Controls</string>
+    <string name="purification_label">Purification</string>
+    <string name="purification_title">PURIFICATION STATUS</string>
+    <string name="purification_on_status">Purification active. Clean air flowing.</string>
+    <string name="purification_off_status">Purification stopped.</string>
+    <string name="sampling_time_label">Sampling Time</string>
+    <string name="sampling_time_title">SAMPLING INTERVAL</string>
+    <string name="seconds_label">%1$d s</string>
     <string name="fan_speed_label">Fan Speed</string>
     <string name="level_label">Level %1$d</string>
     <string name="fan_speed_title">FAN SPEED</string>

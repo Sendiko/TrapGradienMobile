@@ -49,4 +49,26 @@ class NodeDataSourceImpl(
             }
         }
     }
+
+    override suspend fun sendCommand(
+        email: String,
+        password: String,
+        nodeId: String,
+        command: String
+    ): Result<Unit, DataError.Remote> {
+        return safeCall {
+            client.post("command") {
+                setBody(
+                    FormDataContent(
+                        Parameters.build {
+                            append("email", email)
+                            append("password", password)
+                            append("id", nodeId)
+                            append("command", command)
+                        }
+                    )
+                )
+            }
+        }
+    }
 }

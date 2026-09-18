@@ -1,12 +1,39 @@
 package id.my.gradien.cloud.nodes.core.data.dto
 
 import id.my.gradien.cloud.nodes.core.domain.models.Node
+import id.my.gradien.cloud.nodes.core.domain.models.NodeButton
 import id.my.gradien.cloud.nodes.core.domain.models.NodeConfig
 import id.my.gradien.cloud.nodes.core.domain.models.Scale
 import id.my.gradien.cloud.nodes.core.domain.models.Threshold
+import kotlinx.serialization.KSerializer
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.descriptors.PrimitiveKind
+import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
+import kotlinx.serialization.descriptors.SerialDescriptor
+import kotlinx.serialization.encoding.Decoder
+import kotlinx.serialization.encoding.Encoder
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonDecoder
+import kotlinx.serialization.json.JsonPrimitive
+
+object FlexibleStringSerializer : KSerializer<String> {
+    override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor("FlexibleString", PrimitiveKind.STRING)
+
+    override fun deserialize(decoder: Decoder): String {
+        val input = decoder as? JsonDecoder ?: return decoder.decodeString()
+        val element = input.decodeJsonElement()
+        return if (element is JsonPrimitive) {
+            element.content
+        } else {
+            element.toString()
+        }
+    }
+
+    override fun serialize(encoder: Encoder, value: String) {
+        encoder.encodeString(value)
+    }
+}
 
 @Serializable
 data class NodeResponse(
@@ -27,7 +54,9 @@ data class NodeResponse(
     @SerialName("issues")
     val issues: String? = null,
     @SerialName("commands")
-    val commands: String? = null
+    val commands: String? = null,
+    @SerialName("buttons")
+    val buttons: String? = null
 ) {
     fun toDomain(): Node {
         val parsedConfig = try {
@@ -42,6 +71,12 @@ data class NodeResponse(
             emptyList()
         }
 
+        val parsedButtons = try {
+            buttons?.let { Json.decodeFromString<List<ButtonDto>>(it) } ?: emptyList()
+        } catch (e: Exception) {
+            emptyList()
+        }
+
         return Node(
             id = id ?: "",
             nodeId = nodeId ?: "",
@@ -50,9 +85,30 @@ data class NodeResponse(
             type = type ?: "",
             icon = icon ?: "",
             config = parsedConfig.mapValues { it.value.toDomain() },
-            issues = parsedIssues.map { it.toDomain() }
+            issues = parsedIssues.map { it.toDomain() },
+            buttons = parsedButtons.map { it.toDomain() }
         )
     }
+}
+
+@Serializable
+data class ButtonDto(
+    @SerialName("label")
+    val label: String? = null,
+    @SerialName("type")
+    val type: String? = null,
+    @SerialName("code")
+    val code: String? = null,
+    @SerialName("value")
+    val value: String? = null,
+    @SerialName("color")
+    val color: String? = null
+) {
+    fun toDomain() = NodeButton(
+        label = label ?: "",
+        command = if (type == "numeric") code ?: "" else value ?: "",
+        defaultValue = if (type == "numeric") value else null
+    )
 }
 
 @Serializable
@@ -83,8 +139,10 @@ data class ConfigDto(
 @Serializable
 data class ScaleDto(
     @SerialName("min")
+    @Serializable(with = FlexibleStringSerializer::class)
     val min: String? = null,
     @SerialName("max")
+    @Serializable(with = FlexibleStringSerializer::class)
     val max: String? = null
 ) {
     fun toDomain() = Scale(min ?: "0", max ?: "0")
@@ -93,8 +151,10 @@ data class ScaleDto(
 @Serializable
 data class ThresholdDto(
     @SerialName("from")
+    @Serializable(with = FlexibleStringSerializer::class)
     val from: String? = null,
     @SerialName("to")
+    @Serializable(with = FlexibleStringSerializer::class)
     val to: String? = null,
     @SerialName("icon")
     val icon: String? = null,

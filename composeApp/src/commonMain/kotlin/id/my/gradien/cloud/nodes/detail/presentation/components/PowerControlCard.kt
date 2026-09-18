@@ -42,7 +42,11 @@ fun PowerControlCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.Top
             ) {
-                Column {
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(end = 8.dp)
+                ) {
                     Icon(
                         imageVector = Icons.Default.PowerSettingsNew,
                         contentDescription = stringResource(Res.string.power_label),

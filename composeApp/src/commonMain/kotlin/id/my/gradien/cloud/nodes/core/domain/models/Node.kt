@@ -8,7 +8,14 @@ data class Node(
     val type: String,
     val icon: String,
     val config: Map<String, NodeConfig>,
-    val issues: List<NodeIssue> = emptyList()
+    val issues: List<NodeIssue> = emptyList(),
+    val buttons: List<NodeButton> = emptyList()
+)
+
+data class NodeButton(
+    val label: String,
+    val command: String,
+    val defaultValue: String? = null
 )
 
 data class NodeConfig(

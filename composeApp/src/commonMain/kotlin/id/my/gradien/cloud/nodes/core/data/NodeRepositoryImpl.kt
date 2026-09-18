@@ -36,4 +36,13 @@ class NodeRepositoryImpl(
             is Result.Error -> Result.Error(result.error)
         }
     }
+
+    override suspend fun sendCommand(
+        email: String,
+        password: String,
+        nodeId: String,
+        command: String
+    ): Result<Unit, DataError.Remote> {
+        return dataSource.sendCommand(email, password, nodeId, command)
+    }
 }

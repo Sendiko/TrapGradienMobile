@@ -7,6 +7,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -14,18 +15,14 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import org.jetbrains.compose.resources.stringResource
 import trapgradienmobile.composeapp.generated.resources.Res
-import trapgradienmobile.composeapp.generated.resources.pm25_historical_data_title
-import trapgradienmobile.composeapp.generated.resources.ug_m3_unit
-import id.my.gradien.cloud.nodes.detail.presentation.TimeRange
+import id.my.gradien.cloud.nodes.core.domain.models.NodeConfig
 
 @Composable
 fun HistoricalChartCard(
-    pm25Value: Float,
-    selectedTimeRange: TimeRange,
+    currentValue: Float,
+    fieldConfig: NodeConfig,
     sensorHistory: List<Pair<String, Float>>,
-    onTimeRangeSelect: (TimeRange) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val primaryColor = MaterialTheme.colorScheme.primary
@@ -40,7 +37,7 @@ fun HistoricalChartCard(
         Column(
             modifier = Modifier.padding(20.dp)
         ) {
-            // Top Row Header & Filters
+            // Top Row Header
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -48,7 +45,7 @@ fun HistoricalChartCard(
             ) {
                 Column {
                     Text(
-                        text = stringResource(Res.string.pm25_historical_data_title),
+                        text = fieldConfig.title,
                         style = MaterialTheme.typography.labelSmall.copy(
                             fontWeight = FontWeight.Bold,
                             letterSpacing = 1.sp
@@ -58,7 +55,7 @@ fun HistoricalChartCard(
                     Spacer(modifier = Modifier.height(4.dp))
                     Row(verticalAlignment = Alignment.Bottom) {
                         Text(
-                            text = pm25Value.toString(),
+                            text = currentValue.toString(),
                             style = MaterialTheme.typography.headlineMedium.copy(
                                 fontWeight = FontWeight.Bold
                             ),
@@ -66,46 +63,12 @@ fun HistoricalChartCard(
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            text = stringResource(Res.string.ug_m3_unit),
+                            text = fieldConfig.yaxis,
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
-
-                // TODO: Time Range Pills Row
-                /* Surface(
-                    shape = RoundedCornerShape(8.dp),
-                    color = MaterialTheme.colorScheme.surfaceContainerLow,
-                    border = androidx.compose.foundation.BorderStroke(
-                        width = 1.dp,
-                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.3f)
-                    )
-                ) {
-                    Row(
-                        modifier = Modifier.padding(4.dp),
-                        horizontalArrangement = Arrangement.spacedBy(4.dp)
-                    ) {
-                        TimeRange.entries.forEach { range ->
-                            val isSelected = range == selectedTimeRange
-                            Surface(
-                                onClick = { onTimeRangeSelect(range) },
-                                shape = RoundedCornerShape(6.dp),
-                                color = if (isSelected) MaterialTheme.colorScheme.surface else Color.Transparent,
-                                shadowElevation = if (isSelected) 1.dp else 0.dp
-                            ) {
-                                Text(
-                                    text = stringResource(range.label),
-                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                                    style = MaterialTheme.typography.labelMedium.copy(
-                                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium
-                                    ),
-                                    color = if (isSelected) primaryColor else MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-                        }
-                    }
-                } */
             }
 
             Spacer(modifier = Modifier.height(24.dp))
@@ -121,12 +84,13 @@ fun HistoricalChartCard(
                     val height = size.height
 
                     if (sensorHistory.isNotEmpty()) {
-                        val maxVal = (sensorHistory.maxOfOrNull { it.second } ?: 50f).coerceAtLeast(30f)
-                        val minVal = 0f
+                        val maxVal = (sensorHistory.maxOfOrNull { it.second } ?: 50f).coerceAtLeast(1f)
+                        val minVal = sensorHistory.minOfOrNull { it.second } ?: 0f
+                        val range = (maxVal - minVal).coerceAtLeast(1f)
 
                         val points = sensorHistory.mapIndexed { index, pair ->
                             val x = (index.toFloat() / (sensorHistory.size - 1).coerceAtLeast(1)) * width
-                            val y = height - ((pair.second - minVal) / (maxVal - minVal)) * height
+                            val y = height - ((pair.second - minVal) / range) * height
                             x to y
                         }
 
@@ -163,12 +127,12 @@ fun HistoricalChartCard(
                             drawCircle(
                                 color = primaryColor,
                                 radius = 6.dp.toPx(),
-                                center = androidx.compose.ui.geometry.Offset(x, y)
+                                center = Offset(x, y)
                             )
                             drawCircle(
                                 color = fixedColor.copy(alpha = 0.5f),
                                 radius = 12.dp.toPx(),
-                                center = androidx.compose.ui.geometry.Offset(x, y)
+                                center = Offset(x, y)
                             )
                         }
                     }

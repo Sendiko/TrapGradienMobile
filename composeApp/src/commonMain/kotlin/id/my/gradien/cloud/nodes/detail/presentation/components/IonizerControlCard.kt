@@ -22,9 +22,7 @@ import trapgradienmobile.composeapp.generated.resources.mode_boost
 @Composable
 fun IonizerControlCard(
     isIonizerOn: Boolean,
-    selectedMode: String,
     onIonizerToggle: (Boolean) -> Unit,
-    onModeSelect: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
     Card(
@@ -44,7 +42,11 @@ fun IonizerControlCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.Top
             ) {
-                Column {
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(end = 8.dp)
+                ) {
                     Icon(
                         imageVector = Icons.Default.BlurOn,
                         contentDescription = stringResource(Res.string.ionizer_label),
@@ -72,39 +74,11 @@ fun IonizerControlCard(
                 )
             }
 
-            // Mode Selection Chips Row
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                listOf(
-                    "Auto" to Res.string.mode_auto,
-                    "Boost" to Res.string.mode_boost
-                ).forEach { (mode, res) ->
-                    val isSelected = mode.equals(selectedMode, ignoreCase = true)
-                    Surface(
-                        onClick = { onModeSelect(mode) },
-                        shape = RoundedCornerShape(6.dp),
-                        color = if (isSelected) {
-                            MaterialTheme.colorScheme.primaryContainer
-                        } else {
-                            MaterialTheme.colorScheme.surfaceContainer
-                        }
-                    ) {
-                        Text(
-                            text = stringResource(res),
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                            style = MaterialTheme.typography.labelMedium.copy(
-                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal
-                            ),
-                            color = if (isSelected) {
-                                MaterialTheme.colorScheme.onPrimaryContainer
-                            } else {
-                                MaterialTheme.colorScheme.onSurfaceVariant
-                            }
-                        )
-                    }
-                }
-            }
+            Text(
+                text = if (isIonizerOn) "Ionizer Active" else "Ionizer Inactive",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
     }
 }

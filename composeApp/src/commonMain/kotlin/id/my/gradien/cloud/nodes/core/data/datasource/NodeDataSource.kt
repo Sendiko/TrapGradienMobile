@@ -18,4 +18,11 @@ interface NodeDataSource {
         start: String? = null,
         end: String? = null
     ): Result<List<JsonObject>, DataError.Remote>
+
+    suspend fun sendCommand(
+        email: String,
+        password: String,
+        nodeId: String,
+        command: String
+    ): Result<Unit, DataError.Remote>
 }

@@ -1,5 +1,10 @@
 package id.my.gradien.cloud.core
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
@@ -36,7 +41,6 @@ import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.KoinApplication
 import id.my.gradien.cloud.core.di.sharedModules
 import org.koin.compose.viewmodel.koinViewModel
-
 import id.my.gradien.cloud.core.navigation.NodeScreen as RouteNodeScreen
 import id.my.gradien.cloud.nodes.list.presentation.NodeListScreen
 import id.my.gradien.cloud.nodes.list.presentation.NodeListViewModel
@@ -91,7 +95,11 @@ fun App(darkTheme: Boolean = false) {
         Scaffold(
             snackbarHost = { SnackbarHost(snackbarHostState) },
             bottomBar = {
-                if (isMainTab) {
+                AnimatedVisibility(
+                    visible = isMainTab,
+                    enter = fadeIn(),
+                    exit = fadeOut()
+                ) {
                     NavigationBar {
                         mainTabs.forEach { tab ->
                             val selected = currentDestination?.hasRoute(tab::class) == true
@@ -118,6 +126,7 @@ fun App(darkTheme: Boolean = false) {
                             )
                         }
                     }
+
                 }
             }
         ) { paddingValues ->

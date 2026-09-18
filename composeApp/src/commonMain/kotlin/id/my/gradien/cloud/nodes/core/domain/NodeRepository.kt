@@ -20,4 +20,11 @@ interface NodeRepository {
         start: String? = null,
         end: String? = null
     ): Result<List<SensorData>, DataError.Remote>
+
+    suspend fun sendCommand(
+        email: String,
+        password: String,
+        nodeId: String,
+        command: String
+    ): Result<Unit, DataError.Remote>
 }

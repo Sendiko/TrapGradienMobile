@@ -73,52 +73,120 @@ fun NodeDetailScreen(
                             )
                         }
 
-                        // Historical Chart Card
-                        item {
-                            HistoricalChartCard(
-                                pm25Value = state.currentPm25,
-                                selectedTimeRange = state.selectedTimeRange,
-                                sensorHistory = state.sensorHistory,
-                                onTimeRangeSelect = { onEvent(NodeDetailEvent.OnTimeRangeSelected(it)) }
-                            )
+                        // AirGradien specific telemetry
+                        if (state.nodeType == "AirGradien") {
+                            item {
+                                MobileTelemetryCard(
+                                    battery = state.battery,
+                                    latitude = state.latitude,
+                                    longitude = state.longitude,
+                                    altitude = state.altitude
+                                )
+                            }
                         }
 
-                        // Section Header: Device Controls
-                        item {
-                            Text(
-                                text = stringResource(Res.string.device_controls_title),
-                                style = MaterialTheme.typography.titleLarge.copy(
-                                    fontWeight = FontWeight.Bold
-                                ),
-                                color = MaterialTheme.colorScheme.onSurface,
-                                modifier = Modifier.padding(top = 8.dp)
-                            )
+                        // Historical Chart Cards for each field
+                        state.fieldsConfig.forEach { (fieldKey, config) ->
+                            item(key = fieldKey) {
+                                val currentValue = state.latestFields[fieldKey]?.toFloatOrNull() ?: 0f
+                                val history = state.sensorHistories[fieldKey] ?: emptyList()
+
+                                HistoricalChartCard(
+                                    currentValue = currentValue,
+                                    fieldConfig = config,
+                                    sensorHistory = history,
+                                    modifier = Modifier.padding(bottom = 8.dp)
+                                )
+                            }
                         }
 
-                        // Power Control
-                        item {
-                            PowerControlCard(
-                                isPowerOn = state.isPowerOn,
-                                onPowerToggle = { onEvent(NodeDetailEvent.OnPowerToggled(it)) }
-                            )
-                        }
+                        // Section Header: Device Controls (only if buttons exist)
+                        if (state.buttons.isNotEmpty()) {
+                            item {
+                                Text(
+                                    text = stringResource(Res.string.device_controls_title),
+                                    style = MaterialTheme.typography.titleLarge.copy(
+                                        fontWeight = FontWeight.Bold
+                                    ),
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    modifier = Modifier.padding(top = 8.dp)
+                                )
+                            }
 
-                        // Ionizer Control
-                        item {
-                            IonizerControlCard(
-                                isIonizerOn = state.isIonizerOn,
-                                selectedMode = state.ionizerMode,
-                                onIonizerToggle = { onEvent(NodeDetailEvent.OnIonizerToggled(it)) },
-                                onModeSelect = { onEvent(NodeDetailEvent.OnIonizerModeSelected(it)) }
-                            )
-                        }
+                            // Identify available controls
+                            val hasPower = state.buttons.any { it.command == "POWER_ON" }
+                            val hasPuri = state.buttons.any { it.command == "PURI_ON" }
+                            val hasIon = state.buttons.any { it.command == "ION_ON" }
+                            val fanButton = state.buttons.find { it.command == "FAN_SPEED" }
+                            val sampButton = state.buttons.find { it.command == "SAMP_TIME" }
 
-                        // Fan Speed Control
-                        item {
-                            FanSpeedCard(
-                                currentSpeed = state.fanSpeed,
-                                onSpeedChange = { onEvent(NodeDetailEvent.OnFanSpeedChanged(it)) }
-                            )
+                            // Group toggles (Power, Puri, Ion)
+                            val toggles = mutableListOf<@Composable (Modifier) -> Unit>()
+                            if (hasPower) {
+                                toggles.add { modifier ->
+                                    PowerControlCard(
+                                        isPowerOn = state.isPowerOn,
+                                        onPowerToggle = { onEvent(NodeDetailEvent.OnPowerToggled(it)) },
+                                        modifier = modifier
+                                    )
+                                }
+                            }
+                            if (hasPuri) {
+                                toggles.add { modifier ->
+                                    PurificationControlCard(
+                                        isPurificationOn = state.isPurificationOn,
+                                        statusLevel = state.latestFields["field1"]?.toIntOrNull() ?: 0,
+                                        onPurificationToggle = { onEvent(NodeDetailEvent.OnPurificationToggled(it)) },
+                                        modifier = modifier
+                                    )
+                                }
+                            }
+                            if (hasIon) {
+                                toggles.add { modifier ->
+                                    IonizerControlCard(
+                                        isIonizerOn = state.isIonizerOn,
+                                        onIonizerToggle = { onEvent(NodeDetailEvent.OnIonizerToggled(it)) },
+                                        modifier = modifier
+                                    )
+                                }
+                            }
+
+                            // Render toggles in pairs (Rows)
+                            toggles.chunked(2).forEach { pair ->
+                                item {
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.spacedBy(16.dp)
+                                    ) {
+                                        pair.forEach { toggle ->
+                                            toggle(Modifier.weight(1f))
+                                        }
+                                        if (pair.size == 1) {
+                                            Spacer(modifier = Modifier.weight(1f))
+                                        }
+                                    }
+                                }
+                            }
+
+                            // Fan Speed Control
+                            if (fanButton != null) {
+                                item {
+                                    FanSpeedCard(
+                                        currentSpeed = state.fanSpeed,
+                                        onSpeedChange = { onEvent(NodeDetailEvent.OnFanSpeedChanged(it)) }
+                                    )
+                                }
+                            }
+
+                            // Sampling Time Control
+                            if (sampButton != null) {
+                                item {
+                                    SamplingTimeCard(
+                                        currentSeconds = state.samplingTime,
+                                        onSecondsChange = { onEvent(NodeDetailEvent.OnSamplingTimeChanged(it)) }
+                                    )
+                                }
+                            }
                         }
                     }
                 }
