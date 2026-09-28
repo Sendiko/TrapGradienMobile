@@ -2,7 +2,6 @@ package id.my.gradien.cloud.nodes.detail.presentation
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -57,6 +56,7 @@ fun NodeDetailScreen(
             isRefreshing = state.isLoading,
             onRefresh = { /* TODO: Refresh */ },
             modifier = modifier.fillMaxSize()
+                .padding(top = it.calculateTopPadding())
         ) {
             Surface(
                 modifier = modifier.fillMaxSize(),
@@ -72,16 +72,12 @@ fun NodeDetailScreen(
                 } else {
                     LazyColumn(
                         modifier = Modifier.fillMaxSize(),
-                        contentPadding = PaddingValues(
-                            top = it.calculateTopPadding() + 16.dp,
-                            start = 16.dp,
-                            end = 16.dp,
-                            bottom = 16.dp
-                        ),
-                        verticalArrangement = Arrangement.spacedBy(20.dp)
+                        verticalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
-                        item {
+                        stickyHeader {
                             NodeHeader(
+                                modifier = modifier
+                                    .fillMaxWidth(),
                                 title = state.nodeName,
                                 subtitle = "${state.location} • ${if (state.isOnline) stringResource(Res.string.status_online) else stringResource(Res.string.status_offline)}",
                                 badgeText = state.statusBadge,
@@ -95,6 +91,7 @@ fun NodeDetailScreen(
                         if (state.nodeType == "AirGradien") {
                             item {
                                 MobileTelemetryCard(
+                                    modifier = modifier.padding(horizontal = 16.dp),
                                     battery = state.battery,
                                     latitude = state.latitude,
                                     longitude = state.longitude,
@@ -113,7 +110,7 @@ fun NodeDetailScreen(
                                     currentValue = currentValue,
                                     fieldConfig = config,
                                     sensorHistory = history,
-                                    modifier = Modifier.padding(bottom = 8.dp)
+                                    modifier = modifier.padding(horizontal = 16.dp),
                                 )
                             }
                         }
@@ -141,30 +138,27 @@ fun NodeDetailScreen(
                             // Group toggles (Power, Puri, Ion)
                             val toggles = mutableListOf<@Composable (Modifier) -> Unit>()
                             if (hasPower) {
-                                toggles.add { modifier ->
+                                toggles.add {
                                     PowerControlCard(
                                         isPowerOn = state.isPowerOn,
                                         onPowerToggle = { onEvent(NodeDetailEvent.OnPowerToggled(it)) },
-                                        modifier = modifier
                                     )
                                 }
                             }
                             if (hasPuri) {
-                                toggles.add { modifier ->
+                                toggles.add {
                                     PurificationControlCard(
                                         isPurificationOn = state.isPurificationOn,
                                         statusLevel = state.latestFields["field1"]?.toIntOrNull() ?: 0,
                                         onPurificationToggle = { onEvent(NodeDetailEvent.OnPurificationToggled(it)) },
-                                        modifier = modifier
                                     )
                                 }
                             }
                             if (hasIon) {
-                                toggles.add { modifier ->
+                                toggles.add {
                                     IonizerControlCard(
                                         isIonizerOn = state.isIonizerOn,
                                         onIonizerToggle = { onEvent(NodeDetailEvent.OnIonizerToggled(it)) },
-                                        modifier = modifier
                                     )
                                 }
                             }
@@ -173,7 +167,7 @@ fun NodeDetailScreen(
                             toggles.chunked(2).forEach { pair ->
                                 item {
                                     Row(
-                                        modifier = Modifier.fillMaxWidth(),
+                                        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
                                         horizontalArrangement = Arrangement.spacedBy(16.dp)
                                     ) {
                                         pair.forEach { toggle ->
