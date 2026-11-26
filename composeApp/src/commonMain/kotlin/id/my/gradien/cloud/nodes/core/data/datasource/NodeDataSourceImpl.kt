@@ -5,11 +5,18 @@ import id.my.gradien.cloud.core.network.utils.Result
 import id.my.gradien.cloud.core.network.utils.safeCall
 import id.my.gradien.cloud.nodes.core.data.dto.NodeRequest
 import id.my.gradien.cloud.nodes.core.data.dto.NodeResponse
-import io.ktor.client.*
-import io.ktor.client.request.*
+import io.ktor.client.HttpClient
 import io.ktor.client.request.forms.FormDataContent
+import io.ktor.client.request.get
+import io.ktor.client.request.parameter
+import io.ktor.client.request.post
+import io.ktor.client.request.setBody
 import io.ktor.http.Parameters
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
 
 class NodeDataSourceImpl(
     private val client: HttpClient
@@ -39,7 +46,10 @@ class NodeDataSourceImpl(
         start: String?,
         end: String?
     ): Result<List<JsonObject>, DataError.Remote> {
-        return safeCall {
+        if (id.isBlank() || key.isBlank()) {
+            return Result.Error(DataError.Remote.NOT_FOUND)
+        }
+        val response = safeCall<JsonElement> {
             client.get("read") {
                 parameter("id", id)
                 parameter("key", key)
@@ -47,6 +57,16 @@ class NodeDataSourceImpl(
                 start?.let { parameter("start", it) }
                 end?.let { parameter("end", it) }
             }
+        }
+        return when (response) {
+            is Result.Success -> {
+                if (response.data is JsonArray) {
+                    Result.Success(response.data.jsonArray.map { it.jsonObject })
+                } else {
+                    Result.Error(DataError.Remote.NOT_FOUND)
+                }
+            }
+            is Result.Error -> Result.Error(response.error)
         }
     }
 

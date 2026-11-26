@@ -56,7 +56,9 @@ data class NodeResponse(
     @SerialName("commands")
     val commands: String? = null,
     @SerialName("buttons")
-    val buttons: String? = null
+    val buttons: String? = null,
+    @SerialName("ERROR")
+    val error: String? = null
 ) {
     fun toDomain(): Node {
         val parsedConfig = try {

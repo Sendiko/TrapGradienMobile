@@ -30,12 +30,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import org.jetbrains.compose.resources.stringResource
-import trapgradienmobile.composeapp.generated.resources.Res
-import trapgradienmobile.composeapp.generated.resources.active_alerts_title
-import trapgradienmobile.composeapp.generated.resources.all_systems_operational
-import trapgradienmobile.composeapp.generated.resources.current_air_quality_title
-import trapgradienmobile.composeapp.generated.resources.maximum_subtitle
 import id.my.gradien.cloud.core.ui.components.TrapGradienTopBar
 import id.my.gradien.cloud.core.ui.theme.AppTheme
 import id.my.gradien.cloud.home.presentation.components.AirQualityGauge
@@ -49,7 +43,13 @@ import id.my.gradien.cloud.nodes.core.domain.models.NodeIssue
 import id.my.gradien.cloud.nodes.core.domain.models.Scale
 import id.my.gradien.cloud.nodes.core.domain.models.SensorData
 import id.my.gradien.cloud.nodes.core.domain.models.Threshold
+import org.jetbrains.compose.resources.stringResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
+import trapgradienmobile.composeapp.generated.resources.Res
+import trapgradienmobile.composeapp.generated.resources.active_alerts_title
+import trapgradienmobile.composeapp.generated.resources.all_systems_operational
+import trapgradienmobile.composeapp.generated.resources.current_air_quality_title
+import trapgradienmobile.composeapp.generated.resources.maximum_subtitle
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -128,14 +128,21 @@ fun HomeScreen(
                     item {
                         val telemetryItems = node.config.filterKeys { it != "field1" }
                             .mapNotNull { (key, config) ->
-                                val value =
-                                    state.latestSensorData?.fields?.get(key)
-                                        ?: return@mapNotNull null
-                                TelemetryItem(
-                                    label = config.title,
-                                    value = value,
-                                    unit = config.yaxis
-                                )
+                                val value = state.latestSensorData?.fields?.get(key)
+                                if (value == null) {
+                                    // If we don't have sensor data yet, just show "N/A" or "0" to keep the UI intact
+                                    TelemetryItem(
+                                        label = config.title,
+                                        value = "N/A",
+                                        unit = config.yaxis
+                                    )
+                                } else {
+                                    TelemetryItem(
+                                        label = config.title,
+                                        value = value,
+                                        unit = config.yaxis
+                                    )
+                                }
                             }
 
                         TelemetryGrid(items = telemetryItems)

@@ -19,7 +19,13 @@ class NodeRepositoryImpl(
     ): Result<Node, DataError.Remote> {
         val request = NodeRequest(email, password, id)
         return when (val result = dataSource.getNodeDetails(request)) {
-            is Result.Success -> Result.Success(result.data.toDomain())
+            is Result.Success -> {
+                if (result.data.error != null) {
+                    Result.Error(DataError.Remote.NOT_FOUND)
+                } else {
+                    Result.Success(result.data.toDomain())
+                }
+            }
             is Result.Error -> Result.Error(result.error)
         }
     }

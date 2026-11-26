@@ -76,7 +76,7 @@ class HomeViewModel(
 
             if (nodes.isNotEmpty() && email != null && password != null) {
                 fetchAlerts(nodes, email, password)
-                fetchPrimaryNodeData(nodes.first(), email, password)
+                fetchPrimaryNodeData(nodes, email, password)
             }
         }
     }
@@ -92,25 +92,32 @@ class HomeViewModel(
             }.collectLatest { (nodes, email, password) ->
                 if (nodes.isNotEmpty() && email != null && password != null) {
                     fetchAlerts(nodes, email, password)
-                    fetchPrimaryNodeData(nodes.first(), email, password)
+                    fetchPrimaryNodeData(nodes, email, password)
                 }
             }
         }
     }
 
-    private suspend fun fetchPrimaryNodeData(nodeId: String, email: String, password: String) {
+    private suspend fun fetchPrimaryNodeData(nodes: List<String>, email: String, password: String) {
         _isLoadingNodeData.value = true
-        nodeRepository.getNodeDetails(email, password, nodeId)
-            .onSuccess { node ->
-                _primaryNode.value = node
-                // Start polling sensor data
-                startSensorDataPolling(node)
-            }
-            .onError { error ->
-                viewModelScope.launch {
-                    SnackbarManager.showSnackbar(error.asUiText().asString())
+        for (nodeId in nodes) {
+            var success = false
+            nodeRepository.getNodeDetails(email, password, nodeId)
+                .onSuccess { node ->
+                    _primaryNode.value = node
+                    // Start polling sensor data
+                    startSensorDataPolling(node)
+                    success = true
                 }
+                .onError { error ->
+                    viewModelScope.launch {
+                        SnackbarManager.showSnackbar(error.asUiText().asString())
+                    }
+                }
+            if (success) {
+                break
             }
+        }
         _isLoadingNodeData.value = false
     }
 
