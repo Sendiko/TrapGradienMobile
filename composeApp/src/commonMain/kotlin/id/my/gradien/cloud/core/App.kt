@@ -8,8 +8,11 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.Dashboard
 import androidx.compose.material.icons.filled.Hub
-import androidx.compose.material.icons.filled.Sensors
+import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
@@ -23,6 +26,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -31,12 +35,16 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import id.my.gradien.cloud.alerts.presentation.AlertsEvent
+import id.my.gradien.cloud.alerts.presentation.AlertsScreen
+import id.my.gradien.cloud.alerts.presentation.AlertsViewModel
 import id.my.gradien.cloud.clusters.presentation.ClustersScreen
 import id.my.gradien.cloud.clusters.presentation.ClustersViewModel
 import id.my.gradien.cloud.core.di.sharedModules
 import id.my.gradien.cloud.core.ui.snackbar.SnackbarEvent
 import id.my.gradien.cloud.core.ui.snackbar.SnackbarManager
 import id.my.gradien.cloud.core.ui.theme.AppTheme
+import id.my.gradien.cloud.core.ui.theme.StatusCritical
 import id.my.gradien.cloud.home.presentation.HomeScreen
 import id.my.gradien.cloud.home.presentation.HomeViewModel
 import id.my.gradien.cloud.login.presentation.LoginScreen
@@ -54,6 +62,7 @@ import kotlinx.coroutines.launch
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import org.koin.compose.KoinApplication
 import org.koin.compose.viewmodel.koinViewModel
+import id.my.gradien.cloud.core.navigation.AlertsScreen as RouteAlertsScreen
 import id.my.gradien.cloud.core.navigation.ClustersScreen as RouteClustersScreen
 import id.my.gradien.cloud.core.navigation.HomeScreen as RouteHomeScreen
 import id.my.gradien.cloud.core.navigation.LoginScreen as RouteLoginScreen
@@ -94,8 +103,17 @@ fun App() {
         val navBackStackEntry by navController.currentBackStackEntryAsState()
         val currentDestination = navBackStackEntry?.destination
 
-        val mainTabs = listOf(RouteHomeScreen, RouteClustersScreen, RouteNodeListScreen, RouteProfileScreen)
+        val mainTabs = listOf(RouteHomeScreen, RouteClustersScreen, RouteAlertsScreen, RouteProfileScreen)
         val isMainTab = mainTabs.any { currentDestination?.hasRoute(it::class) == true }
+
+        val alertsViewModel = koinViewModel<AlertsViewModel>()
+        val alertsState by alertsViewModel.state.collectAsStateWithLifecycle()
+
+        LaunchedEffect(isMainTab) {
+            if (isMainTab) {
+                alertsViewModel.onEvent(AlertsEvent.OnLoadLogs)
+            }
+        }
 
         Scaffold(
             snackbarHost = { SnackbarHost(snackbarHostState) },
@@ -105,13 +123,15 @@ fun App() {
                     enter = fadeIn(),
                     exit = fadeOut()
                 ) {
-                    NavigationBar {
+                    NavigationBar(
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerLowest
+                    ) {
                         mainTabs.forEach { tab ->
                             val selected = currentDestination?.hasRoute(tab::class) == true
                             val (icon, label) = when (tab) {
                                 RouteHomeScreen -> Icons.Default.Dashboard to "Home"
                                 RouteClustersScreen -> Icons.Default.Hub to "Clusters"
-                                RouteNodeListScreen -> Icons.Default.Sensors to "Nodes"
+                                RouteAlertsScreen -> Icons.Default.Notifications to "Alerts"
                                 RouteProfileScreen -> Icons.Default.AccountCircle to "Profile"
                                 else -> Icons.Default.Dashboard to ""
                             }
@@ -126,7 +146,24 @@ fun App() {
                                         restoreState = true
                                     }
                                 },
-                                icon = { Icon(icon, contentDescription = label) },
+                                icon = {
+                                    if (tab == RouteAlertsScreen && alertsState.totalUnresolvedCount > 0) {
+                                        BadgedBox(
+                                            badge = {
+                                                Badge(
+                                                    containerColor = StatusCritical,
+                                                    contentColor = Color.White
+                                                ) {
+                                                    Text(alertsState.totalUnresolvedCount.toString())
+                                                }
+                                            }
+                                        ) {
+                                            Icon(icon, contentDescription = label)
+                                        }
+                                    } else {
+                                        Icon(icon, contentDescription = label)
+                                    }
+                                },
                                 label = { Text(label) }
                             )
                         }
@@ -173,7 +210,28 @@ fun App() {
 
                     HomeScreen(
                         state = state,
-                        onEvent = viewModel::onEvent
+                        onEvent = viewModel::onEvent,
+                        onSeeAllClusters = {
+                            navController.navigate(RouteClustersScreen) {
+                                popUpTo(navController.graph.findStartDestination().displayName) {
+                                    saveState = true
+                                }
+                                launchSingleTop = true
+                                restoreState = true
+                            }
+                        },
+                        onSeeAllNodes = {
+                            navController.navigate(RouteNodeListScreen) {
+                                popUpTo(navController.graph.findStartDestination().displayName) {
+                                    saveState = true
+                                }
+                                launchSingleTop = true
+                                restoreState = true
+                            }
+                        },
+                        onNodeClick = { id, key ->
+                            navController.navigate(RouteNodeScreen(id, key))
+                        }
                     )
                 }
                 composable<RouteClustersScreen> {
@@ -196,6 +254,12 @@ fun App() {
                         state = state,
                         onEvent = viewModel::onEvent,
                         onNavigate = { navController.navigate(it) }
+                    )
+                }
+                composable<RouteAlertsScreen> {
+                    AlertsScreen(
+                        state = alertsState,
+                        onEvent = alertsViewModel::onEvent
                     )
                 }
                 composable<RouteNodeScreen> { backStackEntry ->

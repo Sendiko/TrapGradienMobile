@@ -1,5 +1,10 @@
 package id.my.gradien.cloud.core.di
 
+import id.my.gradien.cloud.alerts.data.AlertsRepositoryImpl
+import id.my.gradien.cloud.alerts.data.datasource.AlertsDataSource
+import id.my.gradien.cloud.alerts.data.datasource.AlertsDataSourceImpl
+import id.my.gradien.cloud.alerts.domain.AlertsRepository
+import id.my.gradien.cloud.alerts.presentation.AlertsViewModel
 import id.my.gradien.cloud.clusters.data.ClusterRepositoryImpl
 import id.my.gradien.cloud.clusters.data.datasource.ClusterDataSource
 import id.my.gradien.cloud.clusters.data.datasource.ClusterDataSourceImpl
@@ -42,11 +47,15 @@ val sharedModules = module {
     singleOf(::NodeDataSourceImpl).bind<NodeDataSource>()
     singleOf(::NodeRepositoryImpl).bind<NodeRepository>()
 
+    singleOf(::AlertsDataSourceImpl).bind<AlertsDataSource>()
+    singleOf(::AlertsRepositoryImpl).bind<AlertsRepository>()
+
     factory { SplashScreenViewModel(get()) }
     factory { LoginViewModel(get(), get()) }
-    factory { HomeViewModel(get(), get()) }
-    factory { ProfileViewModel(get()) }
+    factory { HomeViewModel(get(), get(), get()) }
+    factory { ProfileViewModel(get(), get()) }
     factory { ClustersViewModel(get(), get(), get()) }
     factory { NodeListViewModel(get(), get(), get()) }
     factory { NodeDetailViewModel(get(), get()) }
+    factory { AlertsViewModel(get(), get(), get(), get()) }
 }

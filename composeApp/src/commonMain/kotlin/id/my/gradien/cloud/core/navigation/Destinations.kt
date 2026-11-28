@@ -21,6 +21,9 @@ data object ClustersScreen : Route()
 data object NodeListScreen : Route()
 
 @Serializable
+data object AlertsScreen : Route()
+
+@Serializable
 data class NodeScreen(val id: String, val key: String) : Route()
 
 @Serializable
