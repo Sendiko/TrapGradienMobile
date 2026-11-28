@@ -33,7 +33,7 @@ class SessionManagerImpl(
     override val nodeIds: Flow<List<String>> = dataStore.data.map { preferences ->
         val nodesString = preferences[NODE_IDS_KEY]
         if (nodesString.isNullOrEmpty()) emptyList()
-        else nodesString.split(",")
+        else nodesString.split(",").filter { it != "b30c7928" }
     }
     override val clusterIds: Flow<List<String>> = dataStore.data.map { preferences ->
         val clustersString = preferences[CLUSTER_IDS_KEY]

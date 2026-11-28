@@ -49,7 +49,7 @@ data class ClusterResponse(
             latitude = latitude ?: "0",
             description = description ?: "",
             icon = icon ?: "",
-            nodes = parsedNodes,
+            nodes = parsedNodes.filter { it != "b30c7928" },
             createdAt = createdAt ?: "",
             updatedAt = updatedAt ?: ""
         )
