@@ -30,8 +30,13 @@ class ClustersViewModel(
         when (event) {
             ClustersEvent.OnLoadData -> fetchClusters()
             ClustersEvent.OnRefresh -> refresh()
+            is ClustersEvent.OnClusterSelected -> selectCluster(event.clusterId)
             is ClustersEvent.OnClusterExpand -> toggleExpand(event.cluster.cluster.clusterId)
         }
+    }
+
+    private fun selectCluster(clusterId: String) {
+        _state.update { it.copy(selectedClusterId = clusterId) }
     }
 
     private fun refresh() {
