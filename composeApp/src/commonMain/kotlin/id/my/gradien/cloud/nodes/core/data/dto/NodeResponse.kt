@@ -15,7 +15,15 @@ import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonDecoder
+import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.decodeFromJsonElement
+import kotlinx.serialization.json.jsonObject
+
+private val nodeJson = Json {
+    ignoreUnknownKeys = true
+    isLenient = true
+}
 
 object FlexibleStringSerializer : KSerializer<String> {
     override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor("FlexibleString", PrimitiveKind.STRING)
@@ -62,19 +70,32 @@ data class NodeResponse(
 ) {
     fun toDomain(): Node {
         val parsedConfig = try {
-            config?.let { Json.decodeFromString<Map<String, ConfigDto>>(it) } ?: emptyMap()
+            config?.let { raw ->
+                val obj = nodeJson.parseToJsonElement(raw).jsonObject
+                buildMap {
+                    for ((key, value) in obj) {
+                        if (value is JsonObject) {
+                            runCatching {
+                                nodeJson.decodeFromJsonElement<ConfigDto>(value)
+                            }.getOrNull()?.let { dto ->
+                                put(key, dto)
+                            }
+                        }
+                    }
+                }
+            } ?: emptyMap()
         } catch (e: Exception) {
             emptyMap()
         }
 
         val parsedIssues = try {
-            issues?.let { Json.decodeFromString<List<IssueDto>>(it) } ?: emptyList()
+            issues?.let { nodeJson.decodeFromString<List<IssueDto>>(it) } ?: emptyList()
         } catch (e: Exception) {
             emptyList()
         }
 
         val parsedButtons = try {
-            buttons?.let { Json.decodeFromString<List<ButtonDto>>(it) } ?: emptyList()
+            buttons?.let { nodeJson.decodeFromString<List<ButtonDto>>(it) } ?: emptyList()
         } catch (e: Exception) {
             emptyList()
         }
