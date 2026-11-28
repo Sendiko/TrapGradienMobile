@@ -65,6 +65,7 @@ data class LoginResponse(
             name = name ?: "",
             email = email ?: "",
             password = password ?: "",
+            role = role?.ifBlank { "user" } ?: "user",
             nodeIds = parsedNodes.filter { it != "b30c7928" },
             clusterIds = parsedClusters
         )

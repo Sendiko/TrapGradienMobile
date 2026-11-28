@@ -33,7 +33,7 @@ class LoginViewModel(
 
     private fun login() {
         viewModelScope.launch {
-            _state.update { it.copy(isLoading = true) }
+            _state.update { it.copy(isLoading = true, isError = false) }
             repository.login(
                 email = state.value.email,
                 password = state.value.password
@@ -44,9 +44,11 @@ class LoginViewModel(
                         email = state.value.email,
                         password = state.value.password,
                         nodeIds = user.nodeIds,
-                        clusterIds = user.clusterIds
+                        clusterIds = user.clusterIds,
+                        username = user.username,
+                        role = user.role
                     )
-                    _state.update { it.copy(isLoading = false, isSuccess = true) }
+                    _state.update { it.copy(isLoading = false, isSuccess = true, isError = false) }
                 }
                 .onError { error ->
                     _state.update { it.copy(isError = true, isLoading = false, message = error.asUiText()) }
@@ -66,11 +68,11 @@ class LoginViewModel(
     }
 
     private fun changePassword(password: String) {
-        _state.update { it.copy(password = password) }
+        _state.update { it.copy(password = password, isError = false) }
     }
 
     private fun changeEmail(email: String) {
-        _state.update { it.copy(email = email) }
+        _state.update { it.copy(email = email, isError = false) }
     }
 
 }
