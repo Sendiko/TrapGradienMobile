@@ -7,7 +7,6 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import id.my.gradien.cloud.core.App
-import id.my.gradien.cloud.core.ui.theme.isSystemInDarkTheme
 import id.my.gradien.cloud.core.di.sharedModules
 import org.koin.compose.KoinApplication
 
@@ -18,7 +17,6 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             App(
-                darkTheme = isSystemInDarkTheme()
             )
         }
     }
@@ -31,7 +29,6 @@ fun AppAndroidPreview() {
         modules(sharedModules)
     }) {
         App(
-            darkTheme = isSystemInDarkTheme()
         )
     }
 }

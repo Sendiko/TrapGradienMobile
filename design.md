@@ -1,174 +1,260 @@
 ---
-name: TrapGradien Narrative
-colors:
-  surface: '#f8faf9'
-  surface-dim: '#d8dada'
-  surface-bright: '#f8faf9'
-  surface-container-lowest: '#ffffff'
-  surface-container-low: '#f2f4f3'
-  surface-container: '#eceeed'
-  surface-container-high: '#e6e9e8'
-  surface-container-highest: '#e1e3e2'
-  on-surface: '#191c1c'
-  on-surface-variant: '#42493f'
-  inverse-surface: '#2e3131'
-  inverse-on-surface: '#eff1f0'
-  outline: '#72796e'
-  outline-variant: '#c2c9bc'
-  surface-tint: '#3e6837'
-  primary: '#275022'
-  on-primary: '#ffffff'
-  primary-container: '#3e6837'
-  on-primary-container: '#b5e5a8'
-  inverse-primary: '#a4d397'
-  secondary: '#526442'
-  on-secondary: '#ffffff'
-  secondary-container: '#d2e6bc'
-  on-secondary-container: '#576846'
-  tertiary: '#394949'
-  on-tertiary: '#ffffff'
-  tertiary-container: '#516161'
-  on-tertiary-container: '#cadcdb'
-  error: '#ba1a1a'
-  on-error: '#ffffff'
-  error-container: '#ffdad6'
-  on-error-container: '#93000a'
-  primary-fixed: '#bff0b1'
-  primary-fixed-dim: '#a4d397'
-  on-primary-fixed: '#002201'
-  on-primary-fixed-variant: '#275022'
-  secondary-fixed: '#d5e9bf'
-  secondary-fixed-dim: '#b9cda4'
-  on-secondary-fixed: '#111f05'
-  on-secondary-fixed-variant: '#3b4c2c'
-  tertiary-fixed: '#d4e6e5'
-  tertiary-fixed-dim: '#b8cac9'
-  on-tertiary-fixed: '#0e1e1e'
-  on-tertiary-fixed-variant: '#3a4a49'
-  background: '#f8faf9'
-  on-background: '#191c1c'
-  surface-variant: '#e1e3e2'
-typography:
-  headline-lg:
-    fontFamily: Inter
-    fontSize: 48px
-    fontWeight: '700'
-    lineHeight: 56px
-    letterSpacing: -0.02em
-  headline-lg-mobile:
-    fontFamily: Inter
-    fontSize: 32px
-    fontWeight: '700'
-    lineHeight: 40px
-  headline-md:
-    fontFamily: Inter
-    fontSize: 24px
-    fontWeight: '600'
-    lineHeight: 32px
-  body-lg:
-    fontFamily: Inter
-    fontSize: 18px
-    fontWeight: '400'
-    lineHeight: 28px
-  body-md:
-    fontFamily: Inter
-    fontSize: 16px
-    fontWeight: '400'
-    lineHeight: 24px
-  label-data:
-    fontFamily: JetBrains Mono
-    fontSize: 14px
-    fontWeight: '500'
-    lineHeight: 20px
-    letterSpacing: 0.05em
-  label-caps:
-    fontFamily: Inter
-    fontSize: 12px
-    fontWeight: '700'
-    lineHeight: 16px
-    letterSpacing: 0.1em
-rounded:
-  sm: 0.25rem
-  DEFAULT: 0.5rem
-  md: 0.75rem
-  lg: 1rem
-  xl: 1.5rem
-  full: 9999px
-spacing:
-  base: 8px
-  container-padding-mobile: 16px
-  container-padding-desktop: 40px
-  gutter: 24px
-  card-gap: 20px
+name: "Cloud Gradien"
+description: "Clean, modern, light-mode IoT monitoring design system for TrapGradien air purification clusters and nodes."
 ---
 
-## Brand & Style
+## Overview
 
-The design system is built on a "Tech-Organic" philosophy, merging the precision of IoT telemetry with the refreshing sensory experience of clean air. The target audience includes health-conscious homeowners and facility managers who require professional-grade data visualization that feels calming rather than overwhelming.
+Cloud Gradien (*"Just Cloud It!"*) is a mobile-first IoT monitoring system designed for facility operations teams and building managers overseeing TrapGradien air purification units. The interface balances calm environmental clarity with technical precision: generous whitespace, crisp rounded cards (`16px`), soft ambient elevation, and clear semantic status signals let operators scan air quality, cluster health, and live sensor telemetry at a glance.
 
-The visual style is **Corporate Modern with Glassmorphic accents**. It utilizes a predominantly light, airy interface to evoke a sense of oxygen and space, while using deep forest greens to anchor the brand in nature and reliability. Elements are characterized by soft depth, subtle translucency, and high-precision typography to ensure that complex environmental data remains legible and trustworthy.
+The visual language is **Clean Technical Minimalism**: a bright, airy light-mode canvas (`#F8F9FF`) paired with crisp white elevated cards (`#FFFFFF`), deep navy typography (`#1E2A38`), and vibrant teal-emerald (`#1ABC9C`) accents for active states and primary brand moments.
 
 ## Colors
 
-This design system uses a curated palette of botanical greens to represent air quality tiers. The **Primary Forest Green (#3E6837)** serves as the baseline for "Standard Pure Air" and primary actions.
+The palette anchors on **Cloud Teal** (`#1ABC9C`) for brand identity and active controls, paired with **Deep Navy** (`#1E2A38`) for primary text and headers. To guarantee WCAG AA contrast for white text on interactive buttons, `primary` uses a deeper emerald-teal (`#006B58`), while `#1ABC9C` serves as `brand-teal` and `primary-container` for highlights, active indicators, and telemetry accents.
 
-- **Backgrounds:** Use a crisp white or the "Neutral" off-white to maintain a sense of cleanliness.
-- **Glass Effects:** Use semi-transparent white (#FFFFFF80) for overlays to create the "mist" or "vapor" effect.
-- **Functional Status:**
-    - **Level 0 (Standby):** Neutral Gray.
-    - **Level 1 (Low):** Soft Mint.
-    - **Level 2 (Medium):** Brand Forest Green.
-    - **Level 3 (High):** Vibrant Emerald.
-    - **Level 4 (Turbo):** Deep, intense Spruce Green.
+Semantic status colors are reserved strictly for live device and air quality states, always paired with a label or icon:
+- **Good (`status-good`):** `#2ECC71` — Optimal air quality and healthy node operation.
+- **Normal (`status-normal`):** `#F1C40F` — Moderate levels or routine sync activity.
+- **Warning (`status-warning`):** `#E67E22` — Filter replacement due or elevated particulate levels.
+- **Critical (`status-critical`):** `#E74C3C` — Offline unit, threshold breach, or urgent fault.
+
+```yaml
+colors:
+  brand-teal: "#1ABC9C"
+  brand-navy: "#1E2A38"
+  status-good: "#2ECC71"
+  status-normal: "#F1C40F"
+  status-warning: "#E67E22"
+  status-critical: "#E74C3C"
+  status-good-bg: "#EAFBF1"
+  status-normal-bg: "#FEF9E7"
+  status-warning-bg: "#FDF2E9"
+  status-critical-bg: "#FDEDEC"
+  light:
+    primary: "#006B58"
+    on-primary: "#FFFFFF"
+    primary-container: "#1ABC9C"
+    on-primary-container: "#00382C"
+    secondary: "#38675A"
+    on-secondary: "#FFFFFF"
+    secondary-container: "#B8EAD9"
+    on-secondary-container: "#1E4F42"
+    tertiary: "#9F402E"
+    on-tertiary: "#FFFFFF"
+    tertiary-container: "#FA866F"
+    on-tertiary-container: "#601306"
+    error: "#E74C3C"
+    on-error: "#1B1B1B"
+    error-container: "#FDEDEC"
+    on-error-container: "#93000A"
+    background: "#F8F9FF"
+    on-background: "#1E2A38"
+    surface: "#F8F9FF"
+    surface-dim: "#CEDBEE"
+    surface-bright: "#FFFFFF"
+    surface-container-lowest: "#FFFFFF"
+    surface-container-low: "#EEF4FF"
+    surface-container: "#E4EFFF"
+    surface-container-high: "#DDE9FC"
+    surface-container-highest: "#D7E3F6"
+    on-surface: "#1E2A38"
+    surface-variant: "#D7E6DF"
+    on-surface-variant: "#3C4A45"
+    outline: "#6C7A75"
+    outline-variant: "#BBCAC3"
+    inverse-surface: "#1E2A38"
+    inverse-on-surface: "#E9F1FF"
+    inverse-primary: "#4EDDBB"
+    shadow: "#1E2A38"
+    scrim: "#000000"
+  dark:
+    primary: "#4EDDBB"
+    on-primary: "#00382C"
+    primary-container: "#1ABC9C"
+    on-primary-container: "#00382C"
+    secondary: "#9FD1C0"
+    on-secondary: "#00382C"
+    secondary-container: "#1E4F42"
+    on-secondary-container: "#BBEDDC"
+    tertiary: "#FFB4A5"
+    on-tertiary: "#601306"
+    tertiary-container: "#FA866F"
+    on-tertiary-container: "#3F0400"
+    error: "#FFB4AB"
+    on-error: "#690005"
+    error-container: "#93000A"
+    on-error-container: "#FFDAD6"
+    background: "#081421"
+    on-background: "#D7E3F6"
+    surface: "#081421"
+    surface-dim: "#081421"
+    surface-bright: "#2E3A49"
+    surface-container-lowest: "#030F1C"
+    surface-container-low: "#101C2A"
+    surface-container: "#14202E"
+    surface-container-high: "#1F2B39"
+    surface-container-highest: "#2A3644"
+    on-surface: "#D7E3F6"
+    surface-variant: "#3C4A45"
+    on-surface-variant: "#BBCAC3"
+    outline: "#85948E"
+    outline-variant: "#3C4A45"
+    inverse-surface: "#D7E3F6"
+    inverse-on-surface: "#1E2A38"
+    inverse-primary: "#006B58"
+    shadow: "#000000"
+    scrim: "#000000"
+```
 
 ## Typography
 
-The system utilizes **Inter** for all UI and editorial content due to its exceptional legibility at small sizes and modern, neutral character. To emphasize the "High-Tech" nature of the IoT platform, **JetBrains Mono** is introduced specifically for telemetry readouts, sensor data, and numerical timestamps.
+**Poppins** is used for display metrics and section headlines to give numerical telemetry and cluster titles a geometric, modern presence. **Inter** is used for all body copy, device metadata, and controls for high legibility on mobile screens. Numeric sensor values (AQI, PM2.5, RPM, percentages) use `tabular-nums` so live updates never cause layout jitter.
 
-- **Headlines:** Should be tight and bold, conveying authority and clarity.
-- **Data Labels:** Always use the monospaced font for sensor values to ensure that numbers don't jump horizontally when updating in real-time.
-- **Hierarchy:** Use uppercase labels with increased letter spacing for category headers (e.g., "PARTICULATE MATTER").
+```yaml
+typography:
+  display-lg:
+    fontFamily: "Poppins"
+    fontSize: 40px
+    fontWeight: 700
+    lineHeight: 48px
+    letterSpacing: -0.5px
+  display-lg-mobile:
+    fontFamily: "Poppins"
+    fontSize: 32px
+    fontWeight: 700
+    lineHeight: 38px
+    letterSpacing: -0.5px
+  headline-lg:
+    fontFamily: "Poppins"
+    fontSize: 28px
+    fontWeight: 600
+    lineHeight: 34px
+    letterSpacing: -0.25px
+  headline-md:
+    fontFamily: "Poppins"
+    fontSize: 22px
+    fontWeight: 600
+    lineHeight: 28px
+    letterSpacing: -0.2px
+  title-lg:
+    fontFamily: "Poppins"
+    fontSize: 18px
+    fontWeight: 600
+    lineHeight: 24px
+    letterSpacing: 0px
+  title-md:
+    fontFamily: "Inter"
+    fontSize: 16px
+    fontWeight: 600
+    lineHeight: 22px
+    letterSpacing: 0px
+  body-lg:
+    fontFamily: "Inter"
+    fontSize: 16px
+    fontWeight: 400
+    lineHeight: 24px
+    letterSpacing: 0px
+  body-md:
+    fontFamily: "Inter"
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 20px
+    letterSpacing: 0px
+  body-sm:
+    fontFamily: "Inter"
+    fontSize: 12px
+    fontWeight: 400
+    lineHeight: 16px
+    letterSpacing: 0.1px
+  label-lg:
+    fontFamily: "Inter"
+    fontSize: 14px
+    fontWeight: 600
+    lineHeight: 20px
+    letterSpacing: 0.1px
+  label-md:
+    fontFamily: "Inter"
+    fontSize: 12px
+    fontWeight: 600
+    lineHeight: 16px
+    letterSpacing: 0.2px
+  label-sm:
+    fontFamily: "Inter"
+    fontSize: 11px
+    fontWeight: 600
+    lineHeight: 14px
+    letterSpacing: 0.3px
+```
 
 ## Layout & Spacing
 
-The layout follows a **Fluid Grid** model with generous white space to reinforce the "breathable" brand attribute.
+Mobile-first **Fluid Grid** optimized for `390px` portrait viewports (Android and iOS friendly) with generous `20px` horizontal page margins (`page-margin`) and `16px` (`gutter-md`) vertical rhythm between cards. Bottom navigation is fixed at the bottom edge with safe-area padding (`80px` content clearance). Scales to a `max-width: 1200px` centered grid on tablet and desktop.
 
-- **Desktop:** 12-column grid with 24px gutters. Dashboard widgets should span 3, 4, or 6 columns depending on data complexity.
-- **Mobile:** Single column with 16px side margins.
-- **Spacing Rhythm:** Based on an 8px linear scale. Metric groups within cards should use 8px spacing, while distinct sections should use 32px or 48px to allow the interface to "breathe."
+```yaml
+spacing:
+  gutter-xs: 4px
+  gutter-sm: 8px
+  gutter-md: 16px
+  gutter-lg: 24px
+  gutter-xl: 32px
+  page-margin: 20px
+  section: 24px
+```
 
 ## Elevation & Depth
 
-Hierarchy is established through **Tonal Layering and Glassmorphism** rather than heavy shadows.
-
-- **Surface 0 (Background):** Solid Neutral White (#F8FAF9).
-- **Surface 1 (Cards):** Semi-transparent white with a 12px backdrop-blur. A 1px solid border in 10% Primary Green provides definition without heaviness.
-- **Surface 2 (Active/Pop-overs):** Subtle ambient shadow (0px 8px 24px rgba(62, 104, 55, 0.08)) to indicate interaction.
-- **Data Highlights:** Use inner glows rather than drop shadows to make gauges feel like they are illuminated from within, like modern hardware displays.
+Hierarchy relies on **tonal surface contrast** (`surface` `#F8F9FF` canvas with `surface-container-lowest` `#FFFFFF` cards) paired with **soft ambient shadows** tinted with deep navy (`rgba(30, 42, 56, 0.06)`). Avoid heavy borders or dark drop shadows; cards float lightly above the canvas with subtle `1px` `outline-variant` hairlines only when separating interactive rows.
 
 ## Shapes
 
-The shape language is **Rounded**, balancing the precision of the hardware with the organic nature of air.
+All primary cards, telemetry widgets, and alert containers use a **`16px` (`rounded-lg`)** corner radius for a friendly, modern hardware-companion feel. Inner badges, chips, and status pills step down to `8px` (`rounded`) or `9999px` (`rounded-full`).
 
-- **Standard Components:** Buttons and inputs use a 0.5rem (8px) radius.
-- **Large Components:** Data cards and dashboard containers use a 1.5rem (24px) radius to soften the technological feel.
-- **Gauges:** Circular or semi-circular paths are preferred for real-time metrics to mirror the physical dials found on high-end air purifiers.
+```yaml
+rounded:
+  sm: 6px
+  DEFAULT: 8px
+  md: 12px
+  lg: 16px
+  xl: 24px
+  full: 9999px
+```
+
+## Motion & Micro-interaction
+
+Motion is crisp, purposeful, and understated. Tab switches and filter chips respond in `120ms`, while cards or bottom sheets enter with a smooth deceleration curve. Live sync indicators animate only when actively syncing; static status badges remain still. Honour `prefers-reduced-motion` and animate only `transform` and `opacity`.
+
+```yaml
+motion:
+  state-change:
+    duration: 120ms
+    delay: 0ms
+    timingFunction: ease-out
+  surface-enter:
+    duration: 240ms
+    delay: 0ms
+    timingFunction: cubic-bezier(0.2, 0, 0, 1)
+  surface-exit:
+    duration: 160ms
+    delay: 0ms
+    timingFunction: cubic-bezier(0.3, 0, 1, 1)
+```
+
+## Voice & Content Strategy
+
+- **Tone of voice:** Clear, reassuring, and technically grounded. Avoid marketing fluff; surface actionable telemetry (e.g., *"Air quality is good across 3 clusters"* rather than *"Breathe easy with next-gen purity"*).
+- **Capitalisation:** Sentence case for headings, alert descriptions, and button labels; Title Case only for proper nouns and device/cluster names (e.g., *TrapGradien Pro-04*, *HQ Building A*).
+- **Terminology:** Use **Cluster** for a location group, **Node** for an individual TrapGradien unit, **AQI** for Air Quality Index, and **Sync** for telemetry refresh.
+- **Numbers & units:** Always include units (`µg/m³`, `RPM`, `m³/h`, `%`) and relative timestamps (`2m ago`, `Live`).
 
 ## Components
 
-### Data Cards
-Cards are the primary container for telemetry. They must feature a glassmorphic background with a subtle "noise" texture to mimic frosted glass. Titles should be in `label-caps` in the Primary Green.
+Component implementations live as individual HTML sticker sheet files in
+`components/`. Each file contains the canonical, styled HTML components with
+`<!-- COMPONENT: name -->` comment markers. Read each file before use.
 
-### Real-Time Metric Gauges
-Circular progress bars representing air quality. Use a thick stroke for the background (10% primary green) and a vibrant stroke for the current value using the appropriate Status Color.
-
-### Buttons
-- **Primary:** Solid #3E6837 with white text.
-- **Secondary:** Ghost style with a 1px Primary Green border.
-- **Status Pills:** Small, pill-shaped indicators for "Auto," "Manual," or "Turbo" modes, using the 0-4 Level color logic.
-
-### Historical Line Charts
-Lines should be rendered with a "Smooth" (Catmull-Rom) interpolation to feel organic. Use a gradient fill below the line that fades from the status color to transparent.
-
-### Inputs & Toggles
-Toggles should have a physical, tactile feel with a "squishy" animation upon state change, reinforcing the premium IoT hardware connection. Use the Primary Green for the "On" state.
+- **Badge** → `@components/badge.html` — `badge-numeric`, `badge-dot`
+- **Button** → `@components/button.html` — `button-primary`, `button-icon`, `button-with-icon`
+- **Card** → `@components/card.html` — `card-elevated`, `card-action`, `card-interactive`, `card-interactive-2`
+- **Tabs** → `@components/tabs.html` — `tabs-horizontal`, `tabs-with-icon`
+- **Typography** → `@components/typography.html` — `typography-display`, `typography-body`, `typography-label`

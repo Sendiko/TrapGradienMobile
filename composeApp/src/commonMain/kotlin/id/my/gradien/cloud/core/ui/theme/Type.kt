@@ -31,79 +31,116 @@ val InterFontFamily @Composable get() = FontFamily(
     Font(Res.font.interblackitalic, FontWeight.Black, androidx.compose.ui.text.font.FontStyle.Italic)
 )
 
-val JetBrainsMonoFontFamily @Composable get() = FontFamily(
-    Font(Res.font.jetbrainsmonothin, FontWeight.Thin),
-    Font(Res.font.jetbrainsmonothinitalic, FontWeight.Thin, androidx.compose.ui.text.font.FontStyle.Italic),
-    Font(Res.font.jetbrainsmonoextralight, FontWeight.ExtraLight),
-    Font(Res.font.jetbrainsmonoextralightitalic, FontWeight.ExtraLight, androidx.compose.ui.text.font.FontStyle.Italic),
-    Font(Res.font.jetbrainsmonolight, FontWeight.Light),
-    Font(Res.font.jetbrainsmonolightitalic, FontWeight.Light, androidx.compose.ui.text.font.FontStyle.Italic),
-    Font(Res.font.jetbrainsmonoregular, FontWeight.Normal),
-    Font(Res.font.jetbrainsmonoitalic, FontWeight.Normal, androidx.compose.ui.text.font.FontStyle.Italic),
-    Font(Res.font.jetbrainsmonomedium, FontWeight.Medium),
-    Font(Res.font.jetbrainsmonomediumitalic, FontWeight.Medium, androidx.compose.ui.text.font.FontStyle.Italic),
-    Font(Res.font.jetbrainsmonosemibold, FontWeight.SemiBold),
-    Font(Res.font.jetbrainsmonosemibolditalic, FontWeight.SemiBold, androidx.compose.ui.text.font.FontStyle.Italic),
-    Font(Res.font.jetbrainsmonobold, FontWeight.Bold),
-    Font(Res.font.jetbrainsmonobolditalic, FontWeight.Bold, androidx.compose.ui.text.font.FontStyle.Italic),
-    Font(Res.font.jetbrainsmonoextrabold, FontWeight.ExtraBold),
-    Font(Res.font.jetbrainsmonoextrabolditalic, FontWeight.ExtraBold, androidx.compose.ui.text.font.FontStyle.Italic)
+val MontserratFontFamily @Composable get() = FontFamily(
+    Font(Res.font.montserrat_thin, FontWeight.Thin),
+    Font(Res.font.montserrat_thinitalic, FontWeight.Thin, androidx.compose.ui.text.font.FontStyle.Italic),
+    Font(Res.font.montserrat_extralight, FontWeight.ExtraLight),
+    Font(Res.font.montserrat_extralightitalic, FontWeight.ExtraLight, androidx.compose.ui.text.font.FontStyle.Italic),
+    Font(Res.font.montserrat_light, FontWeight.Light),
+    Font(Res.font.montserrat_lightitalic, FontWeight.Light, androidx.compose.ui.text.font.FontStyle.Italic),
+    Font(Res.font.montserrat_regular, FontWeight.Normal),
+    Font(Res.font.montserrat_italic, FontWeight.Normal, androidx.compose.ui.text.font.FontStyle.Italic),
+    Font(Res.font.montserrat_medium, FontWeight.Medium),
+    Font(Res.font.montserrat_mediumitalic, FontWeight.Medium, androidx.compose.ui.text.font.FontStyle.Italic),
+    Font(Res.font.montserrat_semibold, FontWeight.SemiBold),
+    Font(Res.font.montserrat_semibolditalic, FontWeight.SemiBold, androidx.compose.ui.text.font.FontStyle.Italic),
+    Font(Res.font.montserrat_bold, FontWeight.Bold),
+    Font(Res.font.montserrat_bolditalic, FontWeight.Bold, androidx.compose.ui.text.font.FontStyle.Italic),
+    Font(Res.font.montserrat_extrabold, FontWeight.ExtraBold),
+    Font(Res.font.montserrat_extrabolditalic, FontWeight.ExtraBold, androidx.compose.ui.text.font.FontStyle.Italic),
+    Font(Res.font.montserrat_black, FontWeight.Black),
+    Font(Res.font.montserrat_blackitalic, FontWeight.Black, androidx.compose.ui.text.font.FontStyle.Italic)
 )
 
 @Composable
 fun Typography(): Typography {
     val inter = InterFontFamily
-    val jetbrains = JetBrainsMonoFontFamily
+    val montserrat = MontserratFontFamily // Using Montserrat as a fallback for Poppins from design.md
 
     return Typography(
         displayLarge = TextStyle(
-            fontFamily = inter,
+            fontFamily = montserrat,
             fontWeight = FontWeight.Bold,
-            fontSize = 48.sp,
-            lineHeight = 56.sp,
-            letterSpacing = (-0.02).sp
+            fontSize = 40.sp,
+            lineHeight = 48.sp,
+            letterSpacing = (-0.5).sp
         ),
         displayMedium = TextStyle(
-            fontFamily = inter,
+            fontFamily = montserrat,
             fontWeight = FontWeight.Bold,
             fontSize = 32.sp,
-            lineHeight = 40.sp,
-            letterSpacing = 0.sp
+            lineHeight = 38.sp,
+            letterSpacing = (-0.5).sp
+        ),
+        headlineLarge = TextStyle(
+            fontFamily = montserrat,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 28.sp,
+            lineHeight = 34.sp,
+            letterSpacing = (-0.25).sp
         ),
         headlineMedium = TextStyle(
+            fontFamily = montserrat,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 22.sp,
+            lineHeight = 28.sp,
+            letterSpacing = (-0.2).sp
+        ),
+        titleLarge = TextStyle(
+            fontFamily = montserrat,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 18.sp,
+            lineHeight = 24.sp,
+            letterSpacing = 0.sp
+        ),
+        titleMedium = TextStyle(
             fontFamily = inter,
             fontWeight = FontWeight.SemiBold,
-            fontSize = 24.sp,
-            lineHeight = 32.sp,
+            fontSize = 16.sp,
+            lineHeight = 22.sp,
             letterSpacing = 0.sp
         ),
         bodyLarge = TextStyle(
-            fontFamily = inter,
-            fontWeight = FontWeight.Normal,
-            fontSize = 18.sp,
-            lineHeight = 28.sp,
-            letterSpacing = 0.sp
-        ),
-        bodyMedium = TextStyle(
             fontFamily = inter,
             fontWeight = FontWeight.Normal,
             fontSize = 16.sp,
             lineHeight = 24.sp,
             letterSpacing = 0.sp
         ),
-        labelLarge = TextStyle(
-            fontFamily = jetbrains,
-            fontWeight = FontWeight.Medium,
+        bodyMedium = TextStyle(
+            fontFamily = inter,
+            fontWeight = FontWeight.Normal,
             fontSize = 14.sp,
             lineHeight = 20.sp,
-            letterSpacing = 0.05.sp
+            letterSpacing = 0.sp
         ),
-        labelMedium = TextStyle(
+        bodySmall = TextStyle(
             fontFamily = inter,
-            fontWeight = FontWeight.Bold,
+            fontWeight = FontWeight.Normal,
             fontSize = 12.sp,
             lineHeight = 16.sp,
             letterSpacing = 0.1.sp
+        ),
+        labelLarge = TextStyle(
+            fontFamily = inter,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 14.sp,
+            lineHeight = 20.sp,
+            letterSpacing = 0.1.sp
+        ),
+        labelMedium = TextStyle(
+            fontFamily = inter,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 12.sp,
+            lineHeight = 16.sp,
+            letterSpacing = 0.2.sp
+        ),
+        labelSmall = TextStyle(
+            fontFamily = inter,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 11.sp,
+            lineHeight = 14.sp,
+            letterSpacing = 0.3.sp
         )
     )
 }

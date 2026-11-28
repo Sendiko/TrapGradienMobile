@@ -63,7 +63,7 @@ import id.my.gradien.cloud.core.navigation.ProfileScreen as RouteProfileScreen
 import id.my.gradien.cloud.core.navigation.SplashScreen as RouteSplashScreen
 
 @Composable
-fun App(darkTheme: Boolean = false) {
+fun App() {
     AppTheme(
         darkTheme = false
     ) {
